@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Splitta Beta - Create Group</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="../js/dark-mode.js"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#f5f1ff",
+              error: "#b41340",
+              "tertiary-container": "#fe8bc9",
+              "tertiary-fixed": "#fe8bc9",
+              "on-surface-variant": "#60557f",
+              "surface-container-highest": "#e3d7ff",
+              "surface-bright": "#fbf4ff",
+              "on-primary-container": "#15007d",
+              tertiary: "#983771",
+              "on-tertiary-fixed-variant": "#6d104d",
+              "primary-fixed": "#9895ff",
+              outline: "#7b709c",
+              "secondary-fixed": "#d8caff",
+              "surface-tint": "#4b3fe2",
+              "primary-container": "#9895ff",
+              "on-primary-fixed-variant": "#1c0098",
+              "primary-fixed-dim": "#8985ff",
+              "inverse-on-surface": "#a296c4",
+              "on-tertiary-fixed": "#360023",
+              surface: "#fbf4ff",
+              "on-background": "#32284f",
+              "on-secondary-container": "#4f329c",
+              "on-tertiary": "#ffeff4",
+              "error-dim": "#a70138",
+              "on-primary-fixed": "#000000",
+              "on-error": "#ffefef",
+              "error-container": "#f74b6d",
+              "primary-dim": "#3f2fd6",
+              "surface-dim": "#dbcdff",
+              "secondary-dim": "#573ca4",
+              "on-error-container": "#510017",
+              "on-secondary-fixed-variant": "#583da6",
+              "surface-variant": "#e3d7ff",
+              background: "#fbf4ff",
+              "secondary-container": "#d8caff",
+              "surface-container-low": "#f5eeff",
+              "on-secondary": "#f7f0ff",
+              secondary: "#6348b1",
+              "surface-container": "#ede4ff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#3b1a88",
+              "surface-container-high": "#e8ddff",
+              "tertiary-dim": "#892a64",
+              "on-tertiary-container": "#610243",
+              "inverse-surface": "#11062d",
+              primary: "#4b3fe2",
+              "tertiary-fixed-dim": "#ee7ebb",
+              "secondary-fixed-dim": "#cbbaff",
+              "inverse-primary": "#8681ff",
+              "outline-variant": "#b3a6d5",
+              "on-surface": "#32284f",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              xxl: "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-background font-body min-h-screen">
+    <!-- TopAppBar -->
+    <header class="bg-[#fbf4ff]/60 dark:bg-[#32284f]/60 backdrop-blur-xl flex items-center justify-between px-6 py-4 w-full docked full-width top-0 sticky z-50 transition-colors">
+      <div class="flex items-center gap-2">
+        <button
+          data-hamburger
+          class="material-symbols-outlined text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full"
+          title="Menu"
+        >menu</button>
+        <button
+          data-back-button
+          class="text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full active:scale-95 duration-200 ease-in-out"
+        >
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 class="font-manrope font-black text-indigo-700 dark:text-indigo-300 text-xl tracking-tight">Splitta</h1>
+      </div>
+      <div class="flex items-center">
+        <span class="font-inter uppercase tracking-widest text-[10px] text-[#32284f]/60 dark:text-[#fbf4ff]/60 font-bold">New Group</span>
+      </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div data-menu-overlay class="fixed inset-0 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
+
+    <!-- Mobile Hamburger Menu -->
+    <nav
+      data-mobile-menu
+      class="fixed left-0 top-0 h-screen w-64 bg-white dark:bg-[#32284f] shadow-xl transition-transform duration-300 -translate-x-full z-40 overflow-y-auto"
+    >
+      <div class="p-6 border-b border-outline-variant/15 dark:border-outline-variant/20">
+        <h2 class="font-manrope font-bold text-2xl text-indigo-700 dark:text-indigo-300">Splitta</h2>
+        <p class="text-[11px] text-on-surface-variant uppercase tracking-widest font-semibold mt-1">Navigation Menu</p>
+      </div>
+      
+      <div class="p-4 space-y-2">
+        <!-- Dashboard -->
+        <a
+          href="../index.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">grid_view</span>
+          <span class="font-inter font-medium">Dashboard</span>
+        </a>
+
+        <!-- Add Expense -->
+        <a
+          href="./add-expense.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">receipt_long</span>
+          <span class="font-inter font-medium">Add Expense</span>
+        </a>
+
+        <!-- Create Group -->
+        <a
+          href="./create-group.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">person_add</span>
+          <span class="font-inter font-medium">Create Group</span>
+        </a>
+
+        <!-- Settlement -->
+        <a
+          href="./settlement.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">payment</span>
+          <span class="font-inter font-medium">Settlement</span>
+        </a>
+
+        <!-- Landing -->
+        <a
+          href="./landing.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">home</span>
+          <span class="font-inter font-medium">Landing</span>
+        </a>
+      </div>
+
+      <!-- Settings Section -->
+      <div class="p-4 border-t border-outline-variant/15 dark:border-outline-variant/20 mt-auto">
+        <div class="flex items-center justify-between px-4 py-3">
+          <span class="font-inter font-semibold text-sm text-on-surface">Dark Mode</span>
+          <button
+            onclick="window.darkModeManager?.toggle()"
+            class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors"
+          >
+            brightness_4
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-xl mx-auto px-6 pt-8 pb-32">
+      <!-- Editorial Header Section -->
+      <section class="mb-12">
+        <p class="font-inter uppercase tracking-widest text-[10px] text-primary font-bold mb-2">The Financial Sanctuary</p>
+        <h2 class="font-headline font-extrabold text-4xl text-on-surface leading-tight tracking-tight mb-4">Start a New Chapter.</h2>
+        <p class="text-on-surface-variant text-lg">Define your circle and simplify how you share experiences (and bills).</p>
+      </section>
+
+      <!-- Progress Indicator -->
+      <div class="flex items-center gap-2 mb-10">
+        <div class="h-1.5 flex-1 rounded-full bg-primary-container"></div>
+        <div class="h-1.5 flex-1 rounded-full bg-surface-container-highest"></div>
+        <div class="h-1.5 flex-1 rounded-full bg-surface-container-highest"></div>
+      </div>
+
+      <form id="create-group-form" class="space-y-10">
+        <!-- Group Name Section -->
+        <div class="space-y-6">
+          <div class="flex items-center justify-between">
+            <label class="font-inter font-bold text-xs uppercase tracking-widest text-on-surface-variant">Group Identity</label>
+          </div>
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-primary">
+              <span class="material-symbols-outlined">auto_awesome</span>
+            </div>
+            <input
+              id="group-name-input"
+              class="w-full pl-12 pr-6 py-5 bg-surface-container-low border-b border-outline-variant/15 border-t-0 border-x-0 rounded-t-xxl focus:ring-0 focus:bg-surface-container-highest focus:border-primary transition-all font-headline font-bold text-xl placeholder:text-outline-variant/50"
+              placeholder="Summer Trip 2024..."
+              type="text"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Add Friends Section -->
+        <div class="space-y-6">
+          <div class="flex items-center justify-between">
+            <label class="font-inter font-bold text-xs uppercase tracking-widest text-on-surface-variant">Invite Your Circle</label>
+            <span class="text-primary font-bold text-xs" id="contact-count">Contacts (4)</span>
+          </div>
+
+          <!-- Selected Friends Display -->
+          <div class="py-2">
+            <div id="selected-members-container" class="flex flex-wrap gap-2">
+              <!-- Selected members will appear here -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Asymmetric Aesthetic Illustration Section -->
+        <div class="relative h-48 rounded-xxl overflow-hidden bg-indigo-900 mt-12 group">
+          <img
+            alt="Atmospheric background"
+            class="absolute inset-0 w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all duration-700"
+            data-alt="Abstract cinematic shot of people hands stacked together in a circle, symbolizing teamwork and shared goals with soft purple and blue ambient lighting"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUbKaxwhOKFcLlktbPsEgJ5ymZrGNHRtDDxIw2AqgN3MU0ocvwXyE7bsIuu-e9cieI9_bqr0naL7irRFLGqfY6zIQaX3-yMf1ojT-GJiavZHgJQnPz5V-mh36utP9W9FqrA2dizGOtfLut7VlvJeiN8WkHoIO77CmA2nUmw4uO67snfoN2SrTCr6TATHn5y6Bl88PBbSLnGZ7TjBDzrLMZ2Bh1FW_myMqQTnrdThJfbDUkwCTGr_5yFy4PHB4Nc4vEXhj34tGqpwI"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-indigo-950 via-indigo-900/40 to-transparent p-8 flex flex-col justify-end">
+            <p class="text-white font-headline font-bold text-xl leading-snug">Everything is better<br />when split fairly.</p>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <div class="fixed bottom-0 left-0 w-full p-6 bg-white/60 dark:bg-[#32284f]/60 backdrop-blur-xl z-50">
+      <div class="max-w-xl mx-auto">
+        <button form="create-group-form" type="submit" class="w-full py-5 rounded-xxl bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-bold text-lg shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3">
+          <span>Create Group</span>
+          <span class="material-symbols-outlined">group_add</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Background Decoration -->
+    <div class="fixed top-0 right-0 -z-10 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+    <div class="fixed bottom-0 left-0 -z-10 w-96 h-96 bg-tertiary/5 rounded-full blur-[100px]"></div>
+
+    <script src="../js/navigation.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+      // Available contacts for selection
+      const availableContacts = [
+        { id: 1, name: 'Sarah Miller', email: 'sarah.k@email.com', phone: '+1 (555) 123-4567' },
+        { id: 2, name: 'Marcus Rodriguez', email: 'marcus.r@email.com', phone: '+1 (555) 234-5678' },
+        { id: 3, name: 'Jessica D.', email: 'jessica.d@email.com', phone: '+1 (555) 345-6789' },
+        { id: 4, name: 'Leo Tang', email: 'leo.t@email.com', phone: '+1 (555) 098-1234' },
+      ];
+
+      let selectedMembers = []; // Will store selected contact IDs
+
+      /**
+       * Initialize contacts list
+       */
+      function initializeContacts() {
+        console.log('🔄 Initializing contacts...');
+        const contactsList = document.getElementById('contacts-list');
+        contactsList.innerHTML = '';
+
+        availableContacts.forEach(contact => {
+          const contactDiv = document.createElement('div');
+          contactDiv.className = 'flex items-center justify-between group cursor-pointer p-3 rounded-lg hover:bg-surface-container-highest transition-colors';
+          contactDiv.innerHTML = `
+            <div class="flex items-center gap-4 flex-1">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary/40 to-secondary/40 flex items-center justify-center overflow-hidden">
+                <span class="material-symbols-outlined text-primary text-lg">person</span>
+              </div>
+              <div>
+                <p class="font-bold text-on-surface">${contact.name}</p>
+                <p class="text-xs text-on-surface-variant">${contact.email}</p>
+              </div>
+            </div>
+            <button type="button" onclick="toggleMember('${contact.id}', '${contact.name}')" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-white transition-colors">
+              <span class="material-symbols-outlined">person_add</span>
+            </button>
+          `;
+          contactsList.appendChild(contactDiv);
+        });
+      }
+
+      /**
+       * Toggle member selection
+       */
+      function toggleMember(contactId, contactName) {
+        const id = parseInt(contactId);
+        const index = selectedMembers.indexOf(id);
+        
+        if (index > -1) {
+          selectedMembers.splice(index, 1);
+          console.log('❌ Removed:', contactName);
+        } else {
+          selectedMembers.push(id);
+          console.log('✅ Added:', contactName);
+        }
+        
+        console.log('👥 Selected members:', selectedMembers);
+        renderSelectedMembers();
+      }
+
+      /**
+       * Render selected members as chips
+       */
+      function renderSelectedMembers() {
+        const container = document.getElementById('selected-members-container');
+        container.innerHTML = '';
+
+        selectedMembers.forEach(memberId => {
+          const contact = availableContacts.find(c => c.id === memberId);
+          if (contact) {
+            const chip = document.createElement('div');
+            chip.className = 'flex items-center gap-2 bg-primary/10 text-primary pl-3 pr-2 py-1.5 rounded-full text-xs font-semibold';
+            chip.innerHTML = `
+              <span>${contact.name}</span>
+              <button type="button" onclick="toggleMember('${contact.id}', '${contact.name}')" class="hover:text-primary/70 transition-colors" title="Remove">
+                <span class="material-symbols-outlined text-sm">close</span>
+              </button>
+            `;
+            container.appendChild(chip);
+          }
+        });
+      }
+
+      /**
+       * Handle create group form submission
+       */
+      document.getElementById('create-group-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const groupName = document.getElementById('group-name-input').value.trim();
+        
+        if (!groupName) {
+          alert('Please enter a group name');
+          return;
+        }
+        
+        // Get selected member names
+        const memberNames = selectedMembers.map(id => {
+          const contact = availableContacts.find(c => c.id === id);
+          return contact ? contact.name : 'Unknown';
+        });
+
+        console.log('📝 Creating group:', {
+          name: groupName,
+          members: memberNames
+        });
+        
+        // Create the group with members
+        createGroup(groupName, memberNames);
+        
+        // Show success feedback
+        const button = document.querySelector('button[type="submit"]');
+        button.innerHTML = '<span class="material-symbols-outlined">check</span> Group Created!';
+        button.disabled = true;
+        
+        // Redirect after a short delay
+        setTimeout(() => {
+          window.location.href = '../dashboard.html';
+        }, 1000);
+      });
+
+      // Initialize on page load
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('📱 Page loaded - initializing contacts');
+        initializeContacts();
+      });
+    </script>
+  </body>
+</html>

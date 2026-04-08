@@ -1,0 +1,26 @@
+{
+  "name": "splitta",
+  "version": "0.1.0",
+  "description": "Modern expense-splitting app with Material Design 3 UI",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "dev": "tailwindcss -i ./css/input.css -o ./css/styles.css --watch",
+    "build": "tailwindcss -i ./css/input.css -o ./css/styles.css --minify",
+    "start": "python -m http.server 5500"
+  },
+  "keywords": [
+    "expense-splitting",
+    "dashboard",
+    "material-design-3",
+    "tailwindcss"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.3.0",
+    "@tailwindcss/forms": "^0.5.7",
+    "@tailwindcss/container-queries": "^0.1.1"
+  },
+  "dependencies": {}
+}

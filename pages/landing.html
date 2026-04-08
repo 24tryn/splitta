@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Welcome to Splitta Beta</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="../js/dark-mode.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#f5f1ff",
+              error: "#b41340",
+              "tertiary-container": "#fe8bc9",
+              "tertiary-fixed": "#fe8bc9",
+              "on-surface-variant": "#60557f",
+              "surface-container-highest": "#e3d7ff",
+              "surface-bright": "#fbf4ff",
+              "on-primary-container": "#15007d",
+              tertiary: "#983771",
+              "on-tertiary-fixed-variant": "#6d104d",
+              "primary-fixed": "#9895ff",
+              outline: "#7b709c",
+              "secondary-fixed": "#d8caff",
+              "surface-tint": "#4b3fe2",
+              "primary-container": "#9895ff",
+              "on-primary-fixed-variant": "#1c0098",
+              "primary-fixed-dim": "#8985ff",
+              "inverse-on-surface": "#a296c4",
+              "on-tertiary-fixed": "#360023",
+              surface: "#fbf4ff",
+              "on-background": "#32284f",
+              "on-secondary-container": "#4f329c",
+              "on-tertiary": "#ffeff4",
+              "error-dim": "#a70138",
+              "on-primary-fixed": "#000000",
+              "on-error": "#ffefef",
+              "error-container": "#f74b6d",
+              "primary-dim": "#3f2fd6",
+              "surface-dim": "#dbcdff",
+              "secondary-dim": "#573ca4",
+              "on-error-container": "#510017",
+              "on-secondary-fixed-variant": "#583da6",
+              "surface-variant": "#e3d7ff",
+              background: "#fbf4ff",
+              "secondary-container": "#d8caff",
+              "surface-container-low": "#f5eeff",
+              "on-secondary": "#f7f0ff",
+              secondary: "#6348b1",
+              "surface-container": "#ede4ff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#3b1a88",
+              "surface-container-high": "#e8ddff",
+              "tertiary-dim": "#892a64",
+              "on-tertiary-container": "#610243",
+              "inverse-surface": "#11062d",
+              primary: "#4b3fe2",
+              "tertiary-fixed-dim": "#ee7ebb",
+              "secondary-fixed-dim": "#cbbaff",
+              "inverse-primary": "#8681ff",
+              "outline-variant": "#b3a6d5",
+              "on-surface": "#32284f",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              "2xl": "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .editorial-shadow {
+        box-shadow: 0 32px 64px -12px rgba(50, 40, 79, 0.08);
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.6);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+      }
+      .split-card-notch {
+        position: relative;
+      }
+      .split-card-notch::after {
+        content: "";
+        position: absolute;
+        right: -12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 24px;
+        height: 24px;
+        background: #f5eeff;
+        border-radius: 100%;
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-background font-body text-on-surface antialiased min-h-screen flex flex-col overflow-x-hidden">
+    <!-- TopAppBar -->
+    <header class="bg-[#fbf4ff]/60 dark:bg-[#32284f]/60 backdrop-blur-xl flex items-center justify-between px-6 py-4 w-full docked full-width top-0 sticky z-50 tonal-layering">
+      <div class="flex items-center gap-4">
+        <button 
+          data-hamburger
+          class="material-symbols-outlined text-indigo-700 dark:text-indigo-400 cursor-pointer hover:opacity-70 transition-opacity p-2 rounded-lg hover:bg-indigo-100/50 dark:hover:bg-indigo-900/30"
+          title="Menu"
+        >menu</button>
+        <h1 class="font-manrope font-black text-indigo-700 dark:text-indigo-300 text-xl">Splitta <span class="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded-full font-semibold">β</span></h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          onclick="window.darkModeManager?.toggle()"
+          class="material-symbols-outlined text-[#32284f]/60 dark:text-[#fbf4ff]/60 cursor-pointer hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full"
+          title="Toggle dark mode"
+        >
+          light_mode
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div data-menu-overlay class="fixed inset-0 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
+
+    <!-- Mobile Hamburger Menu -->
+    <nav
+      data-mobile-menu
+      class="fixed left-0 top-0 h-screen w-64 bg-white dark:bg-[#32284f] shadow-xl transition-transform duration-300 -translate-x-full z-40 overflow-y-auto"
+    >
+      <div class="p-6 border-b border-outline-variant/15 dark:border-outline-variant/20">
+        <h2 class="font-manrope font-bold text-2xl text-indigo-700 dark:text-indigo-300">Splitta</h2>
+        <p class="text-[11px] text-on-surface-variant uppercase tracking-widest font-semibold mt-1">Navigation Menu</p>
+      </div>
+      
+      <div class="p-4 space-y-2">
+        <!-- Dashboard -->
+        <a
+          href="../index.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">grid_view</span>
+          <span class="font-inter font-medium">Dashboard</span>
+        </a>
+
+        <!-- Add Expense -->
+        <a
+          href="./add-expense.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">receipt_long</span>
+          <span class="font-inter font-medium">Add Expense</span>
+        </a>
+
+        <!-- Create Group -->
+        <a
+          href="./create-group.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">person_add</span>
+          <span class="font-inter font-medium">Create Group</span>
+        </a>
+
+        <!-- Settlement -->
+        <a
+          href="./settlement.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">payment</span>
+          <span class="font-inter font-medium">Settlement</span>
+        </a>
+
+        <!-- Landing -->
+        <a
+          href="./landing.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">home</span>
+          <span class="font-inter font-medium">Landing</span>
+        </a>
+      </div>
+
+      <!-- Settings Section -->
+      <div class="p-4 border-t border-outline-variant/15 dark:border-outline-variant/20 mt-auto">
+        <div class="flex items-center justify-between px-4 py-3">
+          <span class="font-inter font-semibold text-sm text-on-surface">Dark Mode</span>
+          <button
+            onclick="window.darkModeManager?.toggle()"
+            class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors"
+          >
+            brightness_4
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col relative w-full">
+      <!-- Background Artistic Elements -->
+      <div class="absolute inset-0 z-0 pointer-events-none">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-container/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-secondary-container/30 rounded-full blur-3xl"></div>
+      </div>
+
+      <section class="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-32 md:pt-40 md:pb-40 flex flex-col md:flex-row items-stretch justify-center gap-16 min-h-screen">
+        <!-- Hero Content -->
+        <div class="w-full md:w-1/2 flex flex-col items-start justify-center space-y-8 py-12">
+          <!-- Brand Anchor -->
+          <div class="flex items-center space-x-2">
+            <span class="font-headline font-black text-primary text-3xl tracking-tight">Splitta</span>
+          </div>
+
+          <div class="space-y-6">
+            <h1 class="font-headline font-extrabold text-5xl md:text-7xl text-on-surface leading-[1.1] tracking-tight">
+              Fair splits,<br />
+              <span class="text-primary italic">zero friction.</span>
+            </h1>
+            <p class="font-label uppercase tracking-widest text-[11px] font-semibold text-on-surface-variant">
+              The modern standard for shared expenses
+            </p>
+          </div>
+
+          <p class="text-lg text-on-surface-variant max-w-md leading-relaxed">
+            Tired of messy spreadsheets and awkward money talks? Splitta turns group bills into elegant, transparent experiences.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto pt-6">
+            <a href="../index.html" class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-semibold px-8 py-5 rounded-2xl editorial-shadow hover:scale-105 transition-transform text-lg flex items-center justify-center space-x-3 group">
+              <span>Get Started</span>
+              <span class="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">arrow_forward</span>
+            </a>
+            <a href="./create-group.html" class="bg-surface-container-high text-primary font-semibold px-8 py-5 rounded-2xl hover:bg-surface-container-highest transition-colors text-lg flex items-center justify-center">
+              Join a Group
+            </a>
+          </div>
+
+          <!-- Trust Indicator -->
+          <div class="flex items-center space-x-4 pt-12">
+            <div class="flex -space-x-3">
+              <div class="w-10 h-10 rounded-full border-4 border-surface overflow-hidden">
+                <img
+                  alt=""
+                  class="w-full h-full object-cover"
+                  data-alt="Portrait of a young professional woman smiling warmly in soft natural light"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyhivun9wT-s-6UuCLB90kh-TdlTk2miRwbuVEcSO-yDr54WiNJCX5qTlTHkykWRVbhG5GzwnpC4Mp2cM00cwFW1qZNMg3kyu6chZEX-JUHv5Eom9tBjffRLG3ZLHH5ompFANALtMuLesZedsyIT4mUZcAHG94kFPx4iuCnCY2Ww0HewTGGKHIURBBBhS22Fqj9PmsWjqMvknh9yr5b9kcaqiu2JDo7G3RZiCW79nSO4VkytlyBbxHFd7rzy1LamK5ksqV5owLDFI"
+                />
+              </div>
+              <div class="w-10 h-10 rounded-full border-4 border-surface overflow-hidden">
+                <img
+                  alt=""
+                  class="w-full h-full object-cover"
+                  data-alt="Close-up portrait of a young man with a friendly expression and stylish glasses"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB61Qy9nbtM_vP-FQtAZST7hXI1jdR-7hDWReq8xHVfmXwOek8YcHTe63IPDaWtuWUoIEwuIWKk0C7QTzJLu9FrJwZ5jkCPDE11crzIhr4ckXdY4UYUtRLabgeS8hsouMhIrcX-H86QmkZT-cv4lOTt5qJKrdH3NbSUZncsKYB79H8-cwIyGskWFBBMuMOGLxfLsf80oFo6kFmdfn4lgdRARXMT2J7ZNR9lwcyOUijgvYf3V3dAmhE3esLYuYGweWYcjl-a2dx6zAk"
+                />
+              </div>
+              <div class="w-10 h-10 rounded-full border-4 border-surface overflow-hidden">
+                <img
+                  alt=""
+                  class="w-full h-full object-cover"
+                  data-alt="Candid shot of a diverse young adult laughing in a bright urban environment"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK6dbXl8yYK_SLcxdO4w1HsWhpA43X56fwMteSQeQkqm3wulEJ3sSWZrA6Hxl2T01VVNAFucg7awIsPgYc1PFgLLoFMygjEizN3RVxupBvUxLEWsUw1ORzjdtaVm9xxRnLd5FnpoF3eMAHPxHD7FAy6NIq_wOmQvNjl6bXBZNF65At2dH3Xbq_Ro7y_-2Nc7315bV6nhIJi2J7_lUJaeUiKS90ZQQHhDO_TqhZsKv4L9f0sWZTlOFbt30LVhluzgdEEChaPv04Z9o"
+                />
+              </div>
+            </div>
+            <p class="text-sm text-on-surface-variant font-medium">Joined by 12,000+ groups this month</p>
+          </div>
+        </div>
+
+        <!-- Visual "Bento" Showcase -->
+        <div class="w-full md:w-1/2 relative h-full flex items-center justify-center py-12">
+          <div class="grid grid-cols-6 grid-rows-6 gap-4 w-full h-[450px] md:h-[550px]">
+            <!-- Main Split Card -->
+            <div class="col-span-4 row-span-4 bg-surface-container-lowest rounded-2xl editorial-shadow p-8 flex flex-col justify-between overflow-hidden relative border border-outline-variant/15">
+              <div class="flex justify-between items-start">
+                <div class="space-y-1">
+                  <span class="font-label uppercase tracking-widest text-[10px] font-bold text-primary">Dinner with Friends</span>
+                  <h3 class="font-headline font-bold text-3xl">$452.80</h3>
+                </div>
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary">restaurant</span>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl split-card-notch">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-full bg-tertiary/20 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-tertiary text-lg">person</span>
+                    </div>
+                    <span class="font-medium text-sm">You owe</span>
+                  </div>
+                  <span class="font-headline font-bold text-on-surface">$113.20</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl opacity-60">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-secondary text-lg">person</span>
+                    </div>
+                    <span class="font-medium text-sm">Sarah owes</span>
+                  </div>
+                  <span class="font-headline font-bold text-on-surface">$113.20</span>
+                </div>
+              </div>
+              <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
+            </div>
+
+            <!-- Small Activity Card -->
+            <div class="col-span-2 row-span-2 bg-secondary text-on-secondary rounded-2xl p-6 flex flex-col justify-center items-center text-center space-y-2">
+              <span class="material-symbols-outlined text-3xl">celebration</span>
+              <p class="font-bold text-sm leading-tight">All Settled Up!</p>
+            </div>
+
+            <!-- Image Showcase Card -->
+            <div class="col-span-2 row-span-4 bg-surface-container-highest rounded-2xl overflow-hidden relative">
+              <img
+                alt=""
+                class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40"
+                data-alt="Top view of a diverse group of friends sharing a meal and drinks at a bright modern restaurant"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7geolnGO7GpA4uD_vubu4IwyTwl3-ACOpzXYF0OZYD86uf0YIEgGFFx6ukFW-7XuXoVo_GO60KUSiNsXwFvNyiFAv6_8JX33UnYcc-SI91gDeh5pTDs-XcUUKndyZafEZ-SnfZ44gCs5h8lt1Yq0x6EPW8MLMaH6KXBLLED4To8MhcdPO0H9IVeuEngNApXqUF_W5nzpwmz8Hs-h1uyEl4A2t_9NjE_hxKOoY9lTPkg54Cf7erLxtPOrMI7J05Gu7eDHz5-xLXW8"
+              />
+              <div class="absolute inset-0 p-6 flex flex-col justify-end">
+                <p class="font-headline font-bold text-lg text-on-surface">Seamless Socials</p>
+              </div>
+            </div>
+
+            <!-- Status Pill Card -->
+            <div class="col-span-4 row-span-2 glass-panel border border-white/40 rounded-2xl p-6 flex items-center justify-between">
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-green-600 fill-icon">check_circle</span>
+                </div>
+                <div>
+                  <p class="font-bold text-on-surface">Payment Verified</p>
+                  <p class="text-xs text-on-surface-variant">Transfer complete to Alex</p>
+                </div>
+              </div>
+              <span class="font-headline font-bold text-primary">+$85.00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Highlight Row -->
+      <section class="bg-surface-container-low/50 py-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 gap-12">
+          <div class="flex items-start space-x-5">
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center editorial-shadow shrink-0">
+              <span class="material-symbols-outlined text-primary">security</span>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-on-surface">Bank-Grade Security</h4>
+              <p class="text-sm text-on-surface-variant leading-relaxed">Your financial data is encrypted with the highest standards.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer / Bottom Branding -->
+    <footer class="py-8 px-6 text-center">
+      <p class="text-xs text-on-surface-variant/60 font-medium">© 2026 Splitta Inc. All rights reserved. Built for modern financial clarity.</p>
+    </footer>
+
+    <script src="../js/navigation.js"></script>
+  </body>
+</html>

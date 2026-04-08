@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Splitta Beta - Settlement</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="../js/dark-mode.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#f5f1ff",
+              error: "#b41340",
+              "tertiary-container": "#fe8bc9",
+              "tertiary-fixed": "#fe8bc9",
+              "on-surface-variant": "#60557f",
+              "surface-container-highest": "#e3d7ff",
+              "surface-bright": "#fbf4ff",
+              "on-primary-container": "#15007d",
+              tertiary: "#983771",
+              "on-tertiary-fixed-variant": "#6d104d",
+              "primary-fixed": "#9895ff",
+              outline: "#7b709c",
+              "secondary-fixed": "#d8caff",
+              "surface-tint": "#4b3fe2",
+              "primary-container": "#9895ff",
+              "on-primary-fixed-variant": "#1c0098",
+              "primary-fixed-dim": "#8985ff",
+              "inverse-on-surface": "#a296c4",
+              "on-tertiary-fixed": "#360023",
+              surface: "#fbf4ff",
+              "on-background": "#32284f",
+              "on-secondary-container": "#4f329c",
+              "on-tertiary": "#ffeff4",
+              "error-dim": "#a70138",
+              "on-primary-fixed": "#000000",
+              "on-error": "#ffefef",
+              "error-container": "#f74b6d",
+              "primary-dim": "#3f2fd6",
+              "surface-dim": "#dbcdff",
+              "secondary-dim": "#573ca4",
+              "on-error-container": "#510017",
+              "on-secondary-fixed-variant": "#583da6",
+              "surface-variant": "#e3d7ff",
+              background: "#fbf4ff",
+              "secondary-container": "#d8caff",
+              "surface-container-low": "#f5eeff",
+              "on-secondary": "#f7f0ff",
+              secondary: "#6348b1",
+              "surface-container": "#ede4ff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#3b1a88",
+              "surface-container-high": "#e8ddff",
+              "tertiary-dim": "#892a64",
+              "on-tertiary-container": "#610243",
+              "inverse-surface": "#11062d",
+              primary: "#4b3fe2",
+              "tertiary-fixed-dim": "#ee7ebb",
+              "secondary-fixed-dim": "#cbbaff",
+              "inverse-primary": "#8681ff",
+              "outline-variant": "#b3a6d5",
+              "on-surface": "#32284f",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .notch-bite-left {
+        -webkit-mask-image: radial-gradient(circle at 0 50%, transparent 12px, black 13px);
+        mask-image: radial-gradient(circle at 0 50%, transparent 12px, black 13px);
+      }
+      .notch-bite-right {
+        -webkit-mask-image: radial-gradient(circle at 100% 50%, transparent 12px, black 13px);
+        mask-image: radial-gradient(circle at 100% 50%, transparent 12px, black 13px);
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.6);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body min-h-screen">
+    <!-- TopAppBar -->
+    <nav class="bg-[#fbf4ff]/60 dark:bg-[#32284f]/60 backdrop-blur-xl flex items-center justify-between px-6 py-4 w-full docked full-width top-0 sticky z-50 tonal-layering transition-colors">
+      <div class="flex items-center gap-2">
+        <button
+          data-hamburger
+          class="material-symbols-outlined text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full"
+          title="Menu"
+        >menu</button>
+        <button
+          data-back-button
+          class="hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full scale-95 duration-200 ease-in-out"
+        >
+          <span class="material-symbols-outlined text-indigo-700 dark:text-indigo-400">arrow_back</span>
+        </button>
+        <div class="flex flex-col">
+          <span class="font-inter uppercase tracking-widest text-[10px] text-[#32284f]/60 dark:text-[#fbf4ff]/60">Settlement</span>
+          <h1 id="settlement-title" class="font-manrope font-bold text-lg text-indigo-700 dark:text-indigo-400">Loading...</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          onclick="window.darkModeManager?.toggle()"
+          class="material-symbols-outlined text-[#32284f]/60 dark:text-[#fbf4ff]/60 cursor-pointer hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full"
+          title="Toggle dark mode"
+        >
+          light_mode
+        </button>
+        <div class="relative">
+          <button
+            onclick="toggleCurrencyMenu()"
+            class="text-[#32284f]/60 dark:text-[#fbf4ff]/60 cursor-pointer hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full font-bold text-sm"
+            title="Change currency"
+            id="currency-button"
+          >
+            $
+          </button>
+          <div 
+            id="currency-menu"
+            class="hidden absolute right-0 mt-2 w-40 bg-surface-container-lowest dark:bg-[#1a1335] rounded-lg shadow-lg z-50 border border-outline-variant/20"
+          >
+            <div class="p-3 border-b border-outline-variant/20 text-xs font-bold text-on-surface-variant">SELECT CURRENCY</div>
+            <button onclick="selectCurrency('USD')" class="currency-option w-full text-left px-4 py-2 hover:bg-primary/10 text-sm text-on-surface">$ USD - US Dollar</button>
+            <button onclick="selectCurrency('NGN')" class="currency-option w-full text-left px-4 py-2 hover:bg-primary/10 text-sm text-on-surface">₦ NGN - Nigerian Naira</button>
+            <button onclick="selectCurrency('GBP')" class="currency-option w-full text-left px-4 py-2 hover:bg-primary/10 text-sm text-on-surface">£ GBP - British Pound</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div data-menu-overlay class="fixed inset-0 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
+
+    <!-- Mobile Hamburger Menu -->
+    <nav
+      data-mobile-menu
+      class="fixed left-0 top-0 h-screen w-64 bg-white dark:bg-[#32284f] shadow-xl transition-transform duration-300 -translate-x-full z-40 overflow-y-auto"
+    >
+      <div class="p-6 border-b border-outline-variant/15 dark:border-outline-variant/20">
+        <h2 class="font-manrope font-bold text-2xl text-indigo-700 dark:text-indigo-300">Splitta</h2>
+        <p class="text-[11px] text-on-surface-variant uppercase tracking-widest font-semibold mt-1">Navigation Menu</p>
+      </div>
+      
+      <div class="p-4 space-y-2">
+        <!-- Dashboard -->
+        <a
+          href="../index.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">grid_view</span>
+          <span class="font-inter font-medium">Dashboard</span>
+        </a>
+
+        <!-- Add Expense -->
+        <a
+          href="./add-expense.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">receipt_long</span>
+          <span class="font-inter font-medium">Add Expense</span>
+        </a>
+
+        <!-- Create Group -->
+        <a
+          href="./create-group.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">person_add</span>
+          <span class="font-inter font-medium">Create Group</span>
+        </a>
+
+        <!-- Settlement -->
+        <a
+          href="./settlement.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">payment</span>
+          <span class="font-inter font-medium">Settlement</span>
+        </a>
+
+        <!-- Landing -->
+        <a
+          href="./landing.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">home</span>
+          <span class="font-inter font-medium">Landing</span>
+        </a>
+      </div>
+
+      <!-- Settings Section -->
+      <div class="p-4 border-t border-outline-variant/15 dark:border-outline-variant/20 mt-auto">
+        <div class="flex items-center justify-between px-4 py-3">
+          <span class="font-inter font-semibold text-sm text-on-surface">Dark Mode</span>
+          <button
+            onclick="window.darkModeManager?.toggle()"
+            class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors"
+          >
+            brightness_4
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-2xl mx-auto px-6 py-8 pb-32">
+      <!-- Hero Balance Section -->
+      <section class="mb-12 text-center">
+        <span class="font-inter text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-2 block">Your Net Balance</span>
+        <div class="inline-flex items-baseline gap-2">
+          <h2 id="net-balance" class="font-headline font-extrabold text-5xl text-primary tracking-tight">$0.00</h2>
+          <span id="balance-label" class="font-inter font-semibold text-tertiary">Owed to you</span>
+        </div>
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          <div class="bg-surface-container-low p-5 rounded-xl text-left border-b-2 border-primary/10">
+            <p class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant mb-1">Total to receive</p>
+            <p id="total-owed" class="font-headline font-bold text-xl text-primary">$0.00</p>
+          </div>
+          <div class="bg-surface-container-low p-5 rounded-xl text-left border-b-2 border-error/10">
+            <p class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant mb-1">Total to pay</p>
+            <p id="total-pay" class="font-headline font-bold text-xl text-error-dim">$0.00</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settle Up Section (Priority Action) -->
+      <section class="mb-12">
+        <h3 class="font-headline font-bold text-xl mb-6 flex items-center gap-2">
+          Settle Up
+          <span class="h-px flex-1 bg-surface-container-highest"></span>
+        </h3>
+        <div class="bg-surface-container-lowest glass-panel p-6 rounded-xl shadow-[0_32px_64px_rgba(50,40,79,0.06)]">
+          <!-- Settlement Type Toggle -->
+          <div class="mb-6 p-4 bg-surface-container-low rounded-lg">
+            <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-3 block">Settlement Type</label>
+            <div class="flex gap-2">
+              <button 
+                onclick="setSettlementType('full')"
+                id="full-settlement-btn"
+                class="flex-1 py-3 rounded-lg font-semibold text-sm transition-all bg-primary text-on-primary"
+              >
+                Full Amount: <span id="full-amount-label">$0.00</span>
+              </button>
+              <button 
+                onclick="setSettlementType('partial')"
+                id="partial-settlement-btn"
+                class="flex-1 py-3 rounded-lg font-semibold text-sm transition-all bg-surface-container-highest text-on-surface hover:bg-surface-container-high"
+              >
+                Partial Amount
+              </button>
+            </div>
+          </div>
+
+          <!-- Partial Amount Input -->
+          <div id="partial-input-container" class="mb-6 hidden">
+            <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">Enter Amount to Settle</label>
+            <div class="relative">
+              <span id="partial-amount-symbol" class="absolute left-4 top-1/2 -translate-y-1/2 text-lg font-bold text-on-surface-variant">$</span>
+              <input 
+                id="partial-amount-input"
+                type="number" 
+                placeholder="0.00"
+                step="0.01"
+                min="0"
+                max="999999.99"
+                class="w-full pl-8 pr-4 py-3 bg-surface-container rounded-lg border-2 border-outline-variant focus:border-primary focus:ring-0 text-on-surface font-medium"
+              />
+            </div>
+            <p class="text-xs text-on-surface-variant mt-2">
+              Maximum: <span id="max-amount">$0.00</span>
+            </p>
+          </div>
+
+          <p class="text-sm text-on-surface-variant mb-6">
+            Choose a method to settle <span id="settle-amount" class="font-bold text-on-surface">$0.00</span> to the group.
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            <button 
+              data-method="transfer" 
+              onclick="selectPaymentMethod(this, 'transfer')"
+              class="settle-method flex flex-col items-center justify-center gap-3 p-6 rounded-xl bg-surface-container-low hover:bg-primary/10 border-2 border-transparent hover:border-primary transition-all group"
+            >
+              <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined">account_balance</span>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-tighter">Bank Transfer</span>
+            </button>
+            <button 
+              data-method="cash"
+              onclick="selectPaymentMethod(this, 'cash')"
+              class="settle-method flex flex-col items-center justify-center gap-3 p-6 rounded-xl bg-surface-container-low hover:bg-primary/10 border-2 border-transparent hover:border-primary transition-all group"
+            >
+              <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined">payments</span>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-tighter">Cash</span>
+            </button>
+          </div>
+          
+          <div id="settlement-status" class="mt-6 hidden"></div>
+          
+          <button 
+            id="confirm-settlement-btn"
+            onclick="confirmSettlement()"
+            disabled
+            class="w-full mt-6 py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold rounded-xl shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Confirm Settlement
+          </button>
+        </div>
+      </section>
+
+      <!-- Detailed Breakdown -->
+      <section>
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-headline font-bold text-xl">Member Breakdown</h3>
+          <span id="member-count" class="text-xs font-inter font-medium text-primary bg-primary/5 px-3 py-1 rounded-full">5 members total</span>
+        </div>
+        
+        <div id="members-container" class="space-y-4">
+          <!-- Members will be dynamically rendered here -->
+        </div>
+
+        <!-- Add Member Button -->
+        <button 
+          onclick="openAddMemberModal()"
+          class="w-full mt-6 py-4 border-2 border-dashed border-primary rounded-xl text-primary font-semibold hover:bg-primary/10 transition-colors flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined">person_add</span>
+          Add Member
+        </button>
+      </section>
+
+      <!-- Edit Member Modal -->
+      <div id="edit-modal" class="fixed inset-0 bg-black/50 opacity-0 invisible transition-opacity duration-300 z-50 flex items-center justify-center p-6">
+        <div class="bg-surface-container-lowest rounded-2xl p-8 max-w-md w-full shadow-2xl animate-in">
+          <h2 id="modal-title" class="font-headline font-bold text-2xl text-on-surface mb-6">Add Member</h2>
+          
+          <div class="space-y-4 mb-6">
+            <div>
+              <label class="block text-sm font-semibold text-on-surface mb-2">Member Name</label>
+              <input 
+                id="modal-member-name"
+                type="text" 
+                placeholder="Enter name..." 
+                class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container text-on-surface"
+              />
+            </div>
+            
+            <div>
+              <label class="block text-sm font-semibold text-on-surface mb-2">Amount (<span id="modal-currency-symbol">$</span>)</label>
+              <input 
+                id="modal-member-amount"
+                type="number" 
+                placeholder="0.00" 
+                step="0.01"
+                min="0"
+                class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container text-on-surface"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-on-surface mb-2">Status</label>
+              <select id="modal-member-status" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container text-on-surface" aria-label="Member status" title="Select member status">
+                <option value="owed">Owes you</option>
+                <option value="you-owe">You owe</option>
+                <option value="settled">Settled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <button 
+              onclick="closeEditModal()"
+              class="flex-1 py-3 border border-outline rounded-lg text-on-surface font-semibold hover:bg-surface-container transition-colors"
+            >
+              Cancel
+            </button>
+            <button 
+              onclick="saveMemberChanges()"
+              class="flex-1 py-3 bg-primary text-on-primary rounded-lg font-semibold hover:opacity-90 transition-opacity"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BottomNavBar -->
+    <nav class="bg-white/60 dark:bg-[#32284f]/60 backdrop-blur-xl fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 z-50 rounded-t-[1.5rem] shadow-[0_-4px_32px_rgba(50,40,79,0.04)] no-border tonal-shift">
+      <a
+        class="flex flex-col items-center justify-center text-[#32284f]/50 dark:text-[#fbf4ff]/50 px-5 py-2 hover:text-indigo-600 dark:hover:text-indigo-300 tap-highlight-none active:scale-90 transition-transform"
+        href="../index.html"
+      >
+        <span class="material-symbols-outlined">grid_view</span>
+        <span class="font-inter font-medium text-[11px]">Dashboard</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-[#32284f]/50 dark:text-[#fbf4ff]/50 px-5 py-2 hover:text-indigo-600 dark:hover:text-indigo-300 tap-highlight-none active:scale-90 transition-transform"
+        href="./add-expense.html"
+      >
+        <span class="material-symbols-outlined">receipt_long</span>
+        <span class="font-inter font-medium text-[11px]">Activity</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-100 rounded-[1.25rem] px-5 py-2 tap-highlight-none active:scale-90 transition-transform"
+        href="./settlement.html"
+      >
+        <span class="material-symbols-outlined">payment</span>
+        <span class="font-inter font-medium text-[11px]">Settle</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-[#32284f]/50 dark:text-[#fbf4ff]/50 px-5 py-2 hover:text-indigo-600 dark:hover:text-indigo-300 tap-highlight-none active:scale-90 transition-transform"
+        href="../pages-navigator.html"
+      >
+        <span class="material-symbols-outlined">menu</span>
+        <span class="font-inter font-medium text-[11px]">Menu</span>
+      </a>
+    </nav>
+
+    <script src="../js/navigation.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+      let selectedMethod = null;
+      let settlementType = 'full'; // 'full' or 'partial'
+      let currentExpense = null;
+      let editingMemberId = null;
+      let customMembers = []; // Store custom members added by user
+
+      /**
+       * Listen for balance updates across pages
+       */
+      window.addEventListener('balanceUpdated', (event) => {
+        console.log('📡 Balance update received on settlement page:', event.detail);
+        // Trigger reconciliation check when balance changes elsewhere
+        verifyBalanceSync();
+        updateBalanceDisplay();
+      });
+
+      /**
+       * Listen for currency changes from dashboard or other pages
+       */
+      window.addEventListener('currencyChanged', (event) => {
+        console.log('💱 Currency changed on settlement page:', event.detail);
+        document.getElementById('currency-button').textContent = getCurrencySymbol();
+        document.getElementById('partial-amount-symbol').textContent = getCurrencySymbol();
+        document.getElementById('modal-currency-symbol').textContent = getCurrencySymbol();
+        updateBalanceDisplay();
+        updateSettleAmount();
+        renderMembers();
+      });
+
+      /**
+       * Toggle currency menu visibility
+       */
+      function toggleCurrencyMenu() {
+        const menu = document.getElementById('currency-menu');
+        menu.classList.toggle('hidden');
+      }
+
+      /**
+       * Close currency menu when clicking outside
+       */
+      document.addEventListener('click', (e) => {
+        const menu = document.getElementById('currency-menu');
+        const button = document.getElementById('currency-button');
+        if (!menu.contains(e.target) && !button.contains(e.target)) {
+          menu.classList.add('hidden');
+        }
+      });
+
+      /**
+       * Select a currency and update all displays
+       */
+      function selectCurrency(currencyCode) {
+        setCurrency(currencyCode);
+        document.getElementById('currency-button').textContent = getCurrencySymbol();
+        document.getElementById('partial-amount-symbol').textContent = getCurrencySymbol();
+        document.getElementById('modal-currency-symbol').textContent = getCurrencySymbol();
+        document.getElementById('currency-menu').classList.add('hidden');
+        updateBalanceDisplay();
+        updateSettleAmount();
+        renderMembers();
+      }
+
+      /**
+       * Initialize settlement page with live data
+       */
+      function initializeSettlement() {
+        initAppData();
+        initializeCurrency();
+        document.getElementById('currency-button').textContent = getCurrencySymbol();
+        document.getElementById('partial-amount-symbol').textContent = getCurrencySymbol();
+        document.getElementById('modal-currency-symbol').textContent = getCurrencySymbol();
+        
+        // Load custom members
+        const savedMembers = localStorage.getItem('splitta_custom_members');
+        if (savedMembers) {
+          customMembers = JSON.parse(savedMembers);
+        }
+        
+        // Verify balance is synced before displaying
+        const syncReport = verifyBalanceSync();
+        if (!syncReport.isSynced) {
+          console.warn('⚠️ Syncing balance before settlement display');
+          updateDashboardBalance();
+        }
+        
+        // Get the latest expense or first group
+        if (appData.expenses && appData.expenses.length > 0) {
+          currentExpense = appData.expenses[appData.expenses.length - 1];
+          setupSettlementFromExpense();
+        } else {
+          setupDefaultSettlement();
+        }
+        
+        loadMembers();
+        setupPartialSettlementListeners();
+      }
+
+      /**
+       * Setup listeners for partial settlement input
+       */
+      function setupPartialSettlementListeners() {
+        const partialInput = document.getElementById('partial-amount-input');
+        if (partialInput) {
+          partialInput.addEventListener('input', (e) => {
+            const balance = getGlobalBalance();
+            const maxAmount = Math.abs(balance.net);
+            let value = parseFloat(e.target.value) || 0;
+            
+            // Validate amount is within limits
+            if (value > maxAmount) {
+              value = maxAmount;
+              e.target.value = value.toFixed(2);
+            }
+            if (value < 0) {
+              value = 0;
+              e.target.value = '0.00';
+            }
+            
+            console.log('💰 Partial amount entered:', value, 'Max:', maxAmount);
+            updateSettleAmount();
+          });
+          
+          // Also update when user leaves the field
+          partialInput.addEventListener('blur', (e) => {
+            const value = parseFloat(e.target.value) || 0;
+            if (value >= 0) {
+              e.target.value = value.toFixed(2);
+            }
+            updateSettleAmount();
+          });
+        }
+      }
+
+      /**
+       * Set settlement type (full or partial)
+       */
+      function setSettlementType(type) {
+        settlementType = type;
+        const fullBtn = document.getElementById('full-settlement-btn');
+        const partialBtn = document.getElementById('partial-settlement-btn');
+        const inputContainer = document.getElementById('partial-input-container');
+        const partialInput = document.getElementById('partial-amount-input');
+        
+        if (type === 'full') {
+          fullBtn.classList.remove('bg-surface-container-highest', 'text-on-surface', 'hover:bg-surface-container-high');
+          fullBtn.classList.add('bg-primary', 'text-on-primary');
+          partialBtn.classList.remove('bg-primary', 'text-on-primary');
+          partialBtn.classList.add('bg-surface-container-highest', 'text-on-surface', 'hover:bg-surface-container-high');
+          inputContainer.classList.add('hidden');
+        } else {
+          fullBtn.classList.remove('bg-primary', 'text-on-primary');
+          fullBtn.classList.add('bg-surface-container-highest', 'text-on-surface', 'hover:bg-surface-container-high');
+          partialBtn.classList.remove('bg-surface-container-highest', 'text-on-surface', 'hover:bg-surface-container-high');
+          partialBtn.classList.add('bg-primary', 'text-on-primary');
+          inputContainer.classList.remove('hidden');
+          
+          // Update symbol and max amount when switching to partial
+          document.getElementById('partial-amount-symbol').textContent = getCurrencySymbol();
+          const balance = getGlobalBalance();
+          const maxAmount = Math.abs(balance.net);
+          document.getElementById('max-amount').textContent = formatCurrency(maxAmount);
+          partialInput.max = maxAmount.toFixed(2);
+          partialInput.value = '';
+          partialInput.focus();
+        }
+        
+        updateSettleAmount();
+      }
+
+      /**
+       * Update the settle amount display
+       */
+      function updateSettleAmount() {
+        const balance = getGlobalBalance();
+        const maxAmount = Math.abs(balance.net);
+        let amount = maxAmount;
+        
+        if (settlementType === 'partial') {
+          const partialInput = document.getElementById('partial-amount-input');
+          const inputValue = parseFloat(partialInput.value) || 0;
+          amount = Math.min(inputValue, maxAmount);
+        }
+        
+        document.getElementById('settle-amount').textContent = formatCurrency(amount);
+      }
+
+      /**
+       * Setup settlement based on expense data
+       */
+      function setupSettlementFromExpense() {
+        if (!currentExpense) return;
+        
+        // Get the group name
+        let groupName = 'Settlement';
+        if (appData.groups && appData.groups.length > 0) {
+          groupName = appData.groups[0].name;
+        }
+        
+        // Update title with expense name
+        const expenseName = currentExpense.description || currentExpense.category;
+        document.getElementById('settlement-title').textContent = `${expenseName}`;
+        
+        // Balance will be calculated from members array
+        updateBalanceDisplay();
+      }
+
+      /**
+       * Default settlement setup
+       */
+      function setupDefaultSettlement() {
+        document.getElementById('settlement-title').textContent = 'Settlement';
+        updateBalanceDisplay();
+      }
+
+      /**
+       * Get balance from global calculations (synced from dashboard)
+       * This ensures settlement page amounts match dashboard
+       */
+      function getGlobalBalance() {
+        // Use the calculateGlobalBalance function from app.js
+        const balance = calculateGlobalBalance();
+        return {
+          owed: balance.totalOwedTome,
+          owing: balance.totalIOwe,
+          net: balance.net
+        };
+      }
+
+      /**
+       * Update all balance displays with calculated amounts from global balance with currency
+       */
+      function updateBalanceDisplay() {
+        // Get balance from global calculations (synced from dashboard)
+        const balance = getGlobalBalance();
+        const netBalance = balance.net;
+        
+        // Update hero balance with current currency
+        document.getElementById('net-balance').textContent = formatCurrency(Math.abs(netBalance));
+        document.getElementById('balance-label').textContent = netBalance >= 0 ? 'Owed to you' : 'You owe';
+        
+        // Update detail cards with actual expense data
+        document.getElementById('total-owed').textContent = formatCurrency(balance.owed);
+        document.getElementById('total-pay').textContent = formatCurrency(balance.owing);
+        
+        // Update settlement button and partial input
+        document.getElementById('full-amount-label').textContent = formatCurrency(Math.abs(netBalance));
+        document.getElementById('max-amount').textContent = formatCurrency(Math.abs(netBalance));
+        document.getElementById('partial-amount-input').max = Math.abs(netBalance).toFixed(2);
+        
+        // Update settle amount display
+        updateSettleAmount();
+        
+        console.log('✓ Settlement balance synced with dashboard:', balance);
+      }
+
+      /**
+       * Load members from calculated balance (shared source of truth)
+       * This ensures settlement page always matches dashboard
+       */
+      function loadMembers() {
+        // Load custom members from localStorage
+        const savedMembers = localStorage.getItem('splitta_custom_members');
+        if (savedMembers) {
+          customMembers = JSON.parse(savedMembers);
+        }
+        renderMembers();
+      }
+
+      /**
+       * Members are now calculated from balance, no need to save
+       */
+      function saveMembers() {
+        // Members array is now derived from calculateGlobalBalance()
+        // No need to persist - always calculated fresh
+        updateMemberCount();
+      }
+
+      /**
+       * Update member count badge
+       * Count is based on expense data participants
+       */
+      function updateMemberCount() {
+        const badge = document.getElementById('member-count');
+        if (!currentExpense) {
+          badge.textContent = '0 members total';
+          return;
+        }
+        const numParticipants = (currentExpense.splitWith ? currentExpense.splitWith.length : 0) + 1;
+        badge.textContent = `${numParticipants} member${numParticipants !== 1 ? 's' : ''} total`;
+      }
+
+      /**
+       * Render members based on calculated balance from expenses and custom members
+       * This ensures display always matches the shared calculateGlobalBalance() function
+       */
+      function renderMembers() {
+        const container = document.getElementById('members-container');
+        container.innerHTML = '';
+        const balance = getGlobalBalance();
+        updateMemberCount();
+
+        // If no expenses, show empty state
+        if (!appData.expenses || appData.expenses.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12">
+              <p class="text-on-surface-variant text-sm">No expense data available</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Create member cards from balance breakdown
+        const memberData = [
+          {
+            id: 1,
+            name: 'Total to Receive',
+            amount: balance.owed,
+            status: 'owed',
+            icon: 'trending_up',
+            color: 'bg-green-500'
+          },
+          {
+            id: 2,
+            name: 'Total to Pay',
+            amount: balance.owing,
+            status: 'you-owe',
+            icon: 'trending_down',
+            color: 'bg-error'
+          }
+        ];
+
+        memberData.forEach(member => {
+          const card = document.createElement('div');
+          card.className = 'bg-surface-container-lowest rounded-xl p-5 flex items-center justify-between transition-all hover:shadow-md';
+          card.innerHTML = `
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full ${member.color} flex items-center justify-center text-white">
+                <span class="material-symbols-outlined">${member.icon}</span>
+              </div>
+              <div>
+                <p class="font-headline font-bold text-on-surface">${member.name}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-headline font-extrabold text-lg text-primary">${formatCurrency(member.amount)}</p>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+        
+        // Render custom members
+        if (customMembers.length > 0) {
+          const divider = document.createElement('div');
+          divider.className = 'my-4 border-t border-outline-variant/30';
+          container.appendChild(divider);
+          
+          customMembers.forEach(member => {
+            const card = document.createElement('div');
+            card.className = 'bg-surface-container-lowest rounded-xl p-5 flex items-center justify-between transition-all hover:shadow-md group';
+            
+            let statusColor = 'bg-primary';
+            let statusText = 'Owes you';
+            if (member.status === 'you-owe') {
+              statusColor = 'bg-error';
+              statusText = 'You owe';
+            } else if (member.status === 'settled') {
+              statusColor = 'bg-surface-container-high';
+              statusText = 'Settled';
+            }
+            
+            card.innerHTML = `
+              <div class="flex items-center gap-4 flex-1">
+                <div class="w-12 h-12 rounded-full ${statusColor} flex items-center justify-center text-white">
+                  <span class="material-symbols-outlined">person</span>
+                </div>
+                <div>
+                  <p class="font-headline font-bold text-on-surface">${member.name}</p>
+                  <p class="text-xs text-on-surface-variant">${statusText}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="text-right">
+                  <p class="font-headline font-extrabold text-lg text-primary">${formatCurrency(member.amount)}</p>
+                </div>
+                <button onclick="editCustomMember(${member.id})" class="opacity-0 group-hover:opacity-100 transition-opacity text-outline-variant hover:text-primary p-2">
+                  <span class="material-symbols-outlined text-sm">edit</span>
+                </button>
+                <button onclick="deleteCustomMember(${member.id})" class="opacity-0 group-hover:opacity-100 transition-opacity text-outline-variant hover:text-error p-2">
+                  <span class="material-symbols-outlined text-sm">delete</span>
+                </button>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        }
+        
+        // Update balance display to correlate with members
+        updateBalanceDisplay();
+      }
+
+      /**
+       * Edit custom member
+       */
+      function editCustomMember(memberId) {
+        const member = customMembers.find(m => m.id === memberId);
+        if (!member) {
+          console.error('Member not found:', memberId);
+          return;
+        }
+        
+        editingMemberId = memberId;
+        document.getElementById('modal-title').textContent = 'Edit Member';
+        document.getElementById('modal-member-name').value = member.name;
+        document.getElementById('modal-member-amount').value = member.amount.toFixed(2);
+        document.getElementById('modal-member-status').value = member.status;
+        
+        const modal = document.getElementById('edit-modal');
+        modal.classList.remove('opacity-0', 'invisible');
+        modal.classList.add('opacity-100');
+      }
+
+      /**
+       * Delete custom member
+       */
+      function deleteCustomMember(memberId) {
+        if (confirm('Are you sure you want to remove this member?')) {
+          customMembers = customMembers.filter(m => m.id !== memberId);
+          localStorage.setItem('splitta_custom_members', JSON.stringify(customMembers));
+          renderMembers();
+        }
+      }
+
+      /**
+       * Open edit member modal
+       */
+      /**
+       * Member edit/delete operations are disabled
+       * Member amounts are now calculated from balance data
+       */
+      function openEditModal(memberId) {
+        console.log('Member amounts are auto-calculated from balance - no editing needed');
+      }
+
+      function closeEditModal() {
+        const modal = document.getElementById('edit-modal');
+        modal.classList.add('opacity-0', 'invisible');
+        modal.classList.remove('opacity-100');
+      }
+
+      function saveMemberChanges() {
+        const name = document.getElementById('modal-member-name').value.trim();
+        const amountInput = document.getElementById('modal-member-amount').value.trim();
+        const amount = amountInput ? parseFloat(amountInput) : 0;
+        const status = document.getElementById('modal-member-status').value;
+        
+        console.log('💾 Saving member:', { name, amount, status, editingMemberId });
+        
+        if (!name) {
+          alert('Please enter a member name');
+          return;
+        }
+        
+        if (isNaN(amount) || amount < 0) {
+          alert('Please enter a valid amount');
+          return;
+        }
+        
+        if (editingMemberId === null) {
+          // Adding new member
+          const newMember = {
+            id: Date.now(),
+            name: name,
+            amount: amount,
+            status: status
+          };
+          customMembers.push(newMember);
+          console.log('✅ New member added:', newMember);
+          console.log('📊 Total custom members:', customMembers.length);
+        } else {
+          // Editing existing member
+          const member = customMembers.find(m => m.id === editingMemberId);
+          if (member) {
+            member.name = name;
+            member.amount = amount;
+            member.status = status;
+            console.log('✏️ Member updated:', member);
+          }
+        }
+        
+        // Save to localStorage
+        localStorage.setItem('splitta_custom_members', JSON.stringify(customMembers));
+        console.log('💾 Saved to localStorage:', customMembers);
+        
+        // Re-render members and close modal
+        renderMembers();
+        closeEditModal();
+      }
+
+      function deleteMember(memberId) {
+        console.log('Member deletion disabled - amounts are auto-calculated');
+      }
+
+      /**
+       * Open add member modal
+       */
+      function openAddMemberModal() {
+        editingMemberId = null;
+        document.getElementById('modal-title').textContent = 'Add Member';
+        document.getElementById('modal-member-name').value = '';
+        document.getElementById('modal-member-amount').value = '';
+        document.getElementById('modal-member-status').value = 'owed';
+        
+        const modal = document.getElementById('edit-modal');
+        modal.classList.remove('opacity-0', 'invisible');
+        modal.classList.add('opacity-100');
+        
+        // Focus on name input
+        setTimeout(() => document.getElementById('modal-member-name').focus(), 100);
+      }
+
+      /**
+       * Handle payment method selection
+       */
+      function selectPaymentMethod(element, method) {
+        document.querySelectorAll('.settle-method').forEach(btn => {
+          btn.classList.remove('bg-primary/10', 'border-primary');
+          btn.classList.add('bg-surface-container-low', 'border-transparent');
+        });
+
+        element.classList.remove('bg-surface-container-low', 'border-transparent');
+        element.classList.add('bg-primary/10', 'border-primary');
+
+        selectedMethod = method;
+        document.getElementById('confirm-settlement-btn').disabled = false;
+      }
+
+      /**
+       * Confirm and process settlement
+       */
+      function confirmSettlement() {
+        if (!selectedMethod) {
+          alert('Please select a payment method');
+          return;
+        }
+
+        // Get the calculated balance (synced from expenses)
+        const balance = getGlobalBalance();
+        const maxAmount = Math.abs(balance.net);
+
+        // Calculate the actual settlement amount
+        let actualAmount = maxAmount;
+        let settlementTypeLabel = 'Full Amount';
+        
+        if (settlementType === 'partial') {
+          const partialInput = document.getElementById('partial-amount-input');
+          const partialValue = parseFloat(partialInput.value) || 0;
+          
+          if (partialValue <= 0) {
+            alert('Please enter a valid partial amount');
+            return;
+          }
+          
+          actualAmount = Math.min(partialValue, maxAmount);
+          settlementTypeLabel = 'Partial Amount';
+        }
+
+        const confirmBtn = document.getElementById('confirm-settlement-btn');
+        const statusDiv = document.getElementById('settlement-status');
+        const methodLabel = selectedMethod === 'transfer' ? 'Bank Transfer' : 'Cash';
+
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = 'Processing...';
+
+        setTimeout(() => {
+          statusDiv.classList.remove('hidden');
+          const expenseName = currentExpense ? currentExpense.description : 'Bill';
+          const remaining = maxAmount - actualAmount;
+          
+          statusDiv.innerHTML = `
+            <div class="bg-primary/10 border-l-4 border-primary rounded-lg p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="material-symbols-outlined text-primary">check_circle</span>
+                <p class="font-bold text-primary">Settlement Confirmed!</p>
+              </div>
+              <p class="text-sm text-on-surface-variant">
+                Your <strong>${settlementTypeLabel}</strong> of <strong>${formatCurrency(actualAmount)}</strong> for <strong>${expenseName}</strong> via <strong>${methodLabel}</strong> has been recorded.
+              </p>
+              ${remaining > 0 ? `<p class="text-sm text-on-surface-variant mt-2">Remaining balance: <strong>${formatCurrency(remaining)}</strong></p>` : ''}
+              <p class="text-xs text-on-surface-variant mt-2">
+                Reference ID: #${Math.random().toString(36).substr(2, 9).toUpperCase()}
+              </p>
+            </div>
+          `;
+
+          confirmBtn.textContent = 'Confirm Settlement';
+          confirmBtn.disabled = true;
+
+          saveSettlementRecord({
+            method: selectedMethod,
+            amount: actualAmount,
+            fullAmount: settlementAmount,
+            type: settlementType,
+            expense: currentExpense ? currentExpense.description : 'Bill',
+            timestamp: new Date().toISOString()
+          });
+        }, 800);
+      }
+
+      /**
+       * Save settlement record to localStorage
+       */
+      function saveSettlementRecord(record) {
+        const settlements = JSON.parse(localStorage.getItem('splitta_settlements') || '[]');
+        settlements.push(record);
+        localStorage.setItem('splitta_settlements', JSON.stringify(settlements));
+      }
+
+      // Initialize on page load
+      document.addEventListener('DOMContentLoaded', () => {
+        initializeSettlement();
+        
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeEditModal();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

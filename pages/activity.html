@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Splitta Beta - Activity</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#f5f1ff",
+              error: "#b41340",
+              "tertiary-container": "#fe8bc9",
+              "tertiary-fixed": "#fe8bc9",
+              "on-surface-variant": "#60557f",
+              "surface-container-highest": "#e3d7ff",
+              "surface-bright": "#fbf4ff",
+              "on-primary-container": "#15007d",
+              tertiary: "#983771",
+              "on-tertiary-fixed-variant": "#6d104d",
+              "primary-fixed": "#9895ff",
+              outline: "#7b709c",
+              "secondary-fixed": "#d8caff",
+              "surface-tint": "#4b3fe2",
+              "primary-container": "#9895ff",
+              "on-primary-fixed-variant": "#1c0098",
+              "primary-fixed-dim": "#8985ff",
+              "inverse-on-surface": "#a296c4",
+              "on-tertiary-fixed": "#360023",
+              surface: "#fbf4ff",
+              "on-background": "#32284f",
+              "on-secondary-container": "#4f329c",
+              "on-tertiary": "#ffeff4",
+              "error-dim": "#a70138",
+              "on-primary-fixed": "#000000",
+              "on-error": "#ffefef",
+              "error-container": "#f74b6d",
+              "primary-dim": "#3f2fd6",
+              "surface-dim": "#dbcdff",
+              "secondary-dim": "#573ca4",
+              "on-error-container": "#510017",
+              "on-secondary-fixed-variant": "#583da6",
+              "surface-variant": "#e3d7ff",
+              background: "#fbf4ff",
+              "secondary-container": "#d8caff",
+              "surface-container-low": "#f5eeff",
+              "on-secondary": "#f7f0ff",
+              secondary: "#6348b1",
+              "surface-container": "#ede4ff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#3b1a88",
+              "surface-container-high": "#e8ddff",
+              "tertiary-dim": "#892a64",
+              "on-tertiary-container": "#610243",
+              "inverse-surface": "#11062d",
+              primary: "#4b3fe2",
+              "tertiary-fixed-dim": "#ee7ebb",
+              "secondary-fixed-dim": "#cbbaff",
+              "inverse-primary": "#8681ff",
+              "outline-variant": "#b3a6d5",
+              "on-surface": "#32284f",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .activity-card {
+        transition: all 0.3s ease;
+      }
+      .activity-card:hover {
+        box-shadow: 0 4px 12px rgba(75, 63, 226, 0.1);
+      }
+      .category-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-background">
+    <!-- Navigation -->
+    <nav class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary/10 transition-colors">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <h1 class="font-headline font-extrabold text-2xl text-on-surface">Activity Feed</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Filter by User Dropdown -->
+        <div class="relative">
+          <button 
+            onclick="toggleUserFilter()"
+            class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary/10 transition-colors font-semibold text-sm"
+          >
+            <span class="material-symbols-outlined">filter_list</span>
+            <span id="filter-label">All Users</span>
+          </button>
+          <div id="user-filter-menu" class="hidden absolute right-0 mt-2 w-48 bg-surface rounded-lg shadow-lg border border-outline-variant z-10">
+            <div class="p-2">
+              <button 
+                onclick="filterByUser('all')" 
+                class="w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container transition-colors text-sm font-medium text-on-surface"
+              >
+                All Users
+              </button>
+              <div id="user-filter-list" class="space-y-1 mt-2 border-t border-outline-variant pt-2">
+                <!-- Users will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Currency Selector -->
+        <div class="relative">
+          <button
+            onclick="toggleCurrencyMenu()"
+            class="text-[#32284f]/60 dark:text-[#fbf4ff]/60 cursor-pointer hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full font-bold text-sm"
+            title="Change currency"
+            id="currency-button"
+          >
+            $
+          </button>
+          <div 
+            id="currency-menu"
+            class="hidden absolute right-0 mt-2 w-40 bg-surface-container-lowest dark:bg-[#1a1335] rounded-lg shadow-lg z-50 border border-outline-variant/20"
+          >
+            <div class="p-3 border-b border-outline-variant/20 text-xs font-bold text-on-surface-variant">SELECT CURRENCY</div>
+            <button onclick="selectCurrency('USD')" class="currency-option w-full text-left px-4 py-2 hover:bg-primary/10 text-sm text-on-surface">$ USD - US Dollar</button>
+            <button onclick="selectCurrency('NGN')" class="currency-option w-full text-left px-4 py-2 hover:bg-primary/10 text-sm text-on-surface">₦ NGN - Nigerian Naira</button>
+            <button onclick="selectCurrency('GBP')" class="currency-option w-full text-left px-4 py-2 hover:bg-primary/10 text-sm text-on-surface">£ GBP - British Pound</button>
+          </div>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button
+          onclick="window.darkModeManager?.toggle()"
+          class="flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-on-surface hover:bg-primary/10 transition-colors"
+        >
+          <span class="material-symbols-outlined">brightness_4</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-8 pb-32">
+      <!-- Summary Stats -->
+      <section class="mb-8 grid grid-cols-3 gap-4">
+        <div class="bg-surface rounded-xl p-4 border border-outline-variant">
+          <p class="text-xs uppercase font-bold text-on-surface-variant mb-1 tracking-wider">Total Expenses</p>
+          <p class="font-headline font-extrabold text-2xl text-primary" id="total-expenses">0</p>
+        </div>
+        <div class="bg-surface rounded-xl p-4 border border-outline-variant">
+          <p class="text-xs uppercase font-bold text-on-surface-variant mb-1 tracking-wider">Total Amount</p>
+          <p class="font-headline font-extrabold text-2xl text-primary" id="total-amount">$0.00</p>
+        </div>
+        <div class="bg-surface rounded-xl p-4 border border-outline-variant">
+          <p class="text-xs uppercase font-bold text-on-surface-variant mb-1 tracking-wider">Active Users</p>
+          <p class="font-headline font-extrabold text-2xl text-primary" id="active-users">0</p>
+        </div>
+      </section>
+
+      <!-- Activity Timeline by User -->
+      <section id="activity-container" class="space-y-8">
+        <!-- Activities will be rendered here -->
+        <div class="text-center py-16">
+          <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4 block opacity-50">category</span>
+          <p class="text-on-surface-variant font-semibold">No activities yet</p>
+          <p class="text-sm text-on-surface-variant mt-1">Start adding expenses to see activity</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="../js/dark-mode.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+      let currentFilter = 'all';
+      let activities = [];
+      let uniqueUsers = new Set();
+
+      /**
+       * Initialize the activity page
+       */
+      function initializeActivity() {
+        console.log('🔄 Initializing activity page...');
+        try {
+          // Ensure app data is loaded
+          if (typeof initAppData === 'function') {
+            initAppData();
+            console.log('📦 App data loaded - expenses:', appData.expenses?.length || 0);
+          } else {
+            console.error('❌ initAppData function not found - app.js may not be loaded');
+            return;
+          }
+          
+          prepareActivityData();
+          populateUserFilter();
+          renderActivities();
+          updateStats();
+          
+          console.log(`✓ Activity page initialized - ${activities.length} activities, ${uniqueUsers.size} users`);
+        } catch (error) {
+          console.error('❌ Error during activity page initialization:', error);
+          document.getElementById('activity-container').innerHTML = `
+            <div class="bg-error/10 border border-error rounded-lg p-4 text-error">
+              <p class="font-bold">Error Loading Activity Feed</p>
+              <p class="text-sm mt-1">Check browser console for details</p>
+            </div>
+          `;
+        }
+      }
+
+      /**
+       * Prepare activity data from expenses
+       */
+      function prepareActivityData() {
+        activities = [];
+        uniqueUsers.clear();
+
+        console.log('📋 Preparing activity data...');
+        console.log('   Expenses available:', appData.expenses?.length || 0);
+
+        if (!appData.expenses || appData.expenses.length === 0) {
+          console.log('ℹ️ No expenses found - activity feed will be empty');
+          return;
+        }
+
+        appData.expenses.forEach(expense => {
+          const group = appData.groups?.find(g => g.id === expense.groupId);
+          const groupName = group?.name || 'Ungrouped';
+
+          // Track who paid
+          uniqueUsers.add(expense.paidBy);
+
+          // Track who was involved in the split
+          if (Array.isArray(expense.splitWith)) {
+            expense.splitWith.forEach(person => {
+              uniqueUsers.add(person);
+            });
+          }
+
+          activities.push({
+            id: expense.id,
+            type: 'expense',
+            user: expense.paidBy,
+            action: 'paid',
+            amount: expense.amount,
+            description: expense.description,
+            category: expense.category,
+            groupName: groupName,
+            splitWith: expense.splitWith || [],
+            date: new Date(expense.date),
+            timestamp: new Date(expense.date).getTime()
+          });
+        });
+
+        // Sort by date, newest first
+        activities.sort((a, b) => b.timestamp - a.timestamp);
+        console.log(`✓ Prepared ${activities.length} activities from ${uniqueUsers.size} users`);
+      }
+
+      /**
+       * Populate user filter dropdown
+       */
+      function populateUserFilter() {
+        const filterList = document.getElementById('user-filter-list');
+        filterList.innerHTML = '';
+
+        const userArray = Array.from(uniqueUsers).sort();
+        userArray.forEach(user => {
+          const button = document.createElement('button');
+          button.onclick = () => filterByUser(user);
+          button.className = 'w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container transition-colors text-sm font-medium text-on-surface';
+          button.textContent = user;
+          filterList.appendChild(button);
+        });
+      }
+
+      /**
+       * Toggle user filter dropdown
+       */
+      function toggleUserFilter() {
+        const menu = document.getElementById('user-filter-menu');
+        menu.classList.toggle('hidden');
+      }
+
+      /**
+       * Close filter menu when clicking outside
+       */
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[onclick*="toggleUserFilter"], #user-filter-menu')) {
+          document.getElementById('user-filter-menu').classList.add('hidden');
+        }
+      });
+
+      /**
+       * Filter activities by user
+       */
+      function filterByUser(user) {
+        currentFilter = user;
+        const label = document.getElementById('filter-label');
+        label.textContent = user === 'all' ? 'All Users' : user;
+        document.getElementById('user-filter-menu').classList.add('hidden');
+        renderActivities();
+      }
+
+      /**
+       * Get filtered activities
+       */
+      function getFilteredActivities() {
+        if (currentFilter === 'all') {
+          return activities;
+        }
+        return activities.filter(activity => activity.user === currentFilter);
+      }
+
+      /**
+       * Get category icon and color
+       */
+      function getCategoryStyle(category) {
+        const styles = {
+          'Food': { icon: 'restaurant', color: 'bg-orange-100 text-orange-700' },
+          'Transport': { icon: 'directions_car', color: 'bg-blue-100 text-blue-700' },
+          'Entertainment': { icon: 'theaters', color: 'bg-purple-100 text-purple-700' },
+          'Shopping': { icon: 'shopping_bag', color: 'bg-pink-100 text-pink-700' },
+          'Utilities': { icon: 'bolt', color: 'bg-yellow-100 text-yellow-700' },
+          'Accommodation': { icon: 'home', color: 'bg-green-100 text-green-700' },
+          'Healthcare': { icon: 'health_and_safety', color: 'bg-red-100 text-red-700' },
+          'Other': { icon: 'category', color: 'bg-gray-100 text-gray-700' }
+        };
+        return styles[category] || styles['Other'];
+      }
+
+      /**
+       * Format date for display
+       */
+      function formatActivityDate(date) {
+        const now = new Date();
+        const diffMs = now.getTime() - date.getTime();
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins}m ago`;
+        if (diffHours < 24) return `${diffHours}h ago`;
+        if (diffDays < 7) return `${diffDays}d ago`;
+
+        return date.toLocaleDateString('en-US', { 
+          month: 'short', 
+          day: 'numeric',
+          year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined
+        });
+      }
+
+      /**
+       * Group activities by date
+       */
+      function groupActivitiesByDate(activitiesList) {
+        const grouped = {};
+        activitiesList.forEach(activity => {
+          const dateKey = activity.date.toLocaleDateString('en-US', {
+            weekday: 'long',
+            month: 'long',
+            day: 'numeric'
+          });
+          if (!grouped[dateKey]) {
+            grouped[dateKey] = [];
+          }
+          grouped[dateKey].push(activity);
+        });
+        return grouped;
+      }
+
+      /**
+       * Render activities
+       */
+      function renderActivities() {
+        const container = document.getElementById('activity-container');
+        const filtered = getFilteredActivities();
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-16">
+              <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4 block opacity-50">history</span>
+              <p class="text-on-surface-variant font-semibold">
+                ${currentFilter === 'all' ? 'No activities yet' : 'No activities from this user'}
+              </p>
+              <p class="text-sm text-on-surface-variant mt-1">
+                ${currentFilter === 'all' ? 'Start adding expenses to see activity' : 'Filter or add new expenses'}
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const grouped = groupActivitiesByDate(filtered);
+        container.innerHTML = '';
+
+        Object.entries(grouped).forEach(([dateGroup, activitiesInGroup]) => {
+          // Date header
+          const dateSection = document.createElement('div');
+          dateSection.className = 'space-y-3';
+
+          const dateHeader = document.createElement('h2');
+          dateHeader.className = 'font-headline font-bold text-on-surface-variant text-sm uppercase tracking-wider px-2 pt-4 pb-2';
+          dateHeader.textContent = dateGroup;
+          dateSection.appendChild(dateHeader);
+
+          // Activity items for this date
+          activitiesInGroup.forEach(activity => {
+            const cardClass = activity.user === 'You' 
+              ? 'bg-primary-fixed/20 border-primary/30' 
+              : 'bg-surface border-outline-variant';
+            
+            const categoryStyle = getCategoryStyle(activity.category);
+            const splitCount = activity.splitWith.length;
+            const relativeTime = formatActivityDate(activity.date);
+
+            const card = document.createElement('div');
+            card.className = `activity-card bg-surface-container-lowest rounded-xl p-4 border transition-all hover:shadow-md cursor-pointer`;
+            card.innerHTML = `
+              <div class="flex items-start gap-4">
+                <!-- Category Icon -->
+                <div class="flex-shrink-0 w-12 h-12 rounded-full ${categoryStyle.color} flex items-center justify-center">
+                  <span class="material-symbols-outlined text-lg">${categoryStyle.icon}</span>
+                </div>
+
+                <!-- Activity Details -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between mb-1">
+                    <div>
+                      <p class="font-headline font-bold text-on-surface">
+                        <span class="text-primary">${activity.user}</span> 
+                        paid for <span class="text-primary">${activity.description}</span>
+                      </p>
+                      <p class="text-sm text-on-surface-variant mt-1">${activity.groupName}</p>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                      <p class="font-headline font-extrabold text-lg text-primary">${formatCurrency(activity.amount)}</p>
+                      <p class="text-xs text-on-surface-variant mt-1">${relativeTime}</p>
+                    </div>
+                  </div>
+
+                  <!-- Category Badge -->
+                  <div class="flex items-center gap-2 mt-3">
+                    <span class="category-badge ${categoryStyle.color}">${activity.category}</span>
+                    ${splitCount > 0 ? `
+                      <span class="text-xs text-on-surface-variant font-medium">
+                        Split with ${splitCount} ${splitCount === 1 ? 'person' : 'people'}
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <!-- Split Details -->
+                  ${splitCount > 0 ? `
+                    <div class="mt-2 text-xs">
+                      <details class="cursor-pointer group">
+                        <summary class="text-on-surface-variant hover:text-primary transition-colors font-medium">
+                          ${activity.splitWith.join(', ')}
+                        </summary>
+                      </details>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+            dateSection.appendChild(card);
+          });
+
+          container.appendChild(dateSection);
+        });
+      }
+
+      /**
+       * Update summary statistics
+       */
+      function updateStats() {
+        const filtered = getFilteredActivities();
+        const totalExpenses = filtered.length;
+        const totalAmount = filtered.reduce((sum, activity) => sum + activity.amount, 0);
+        const uniqueUsersCount = new Set(filtered.map(a => a.user)).size;
+
+        document.getElementById('total-expenses').textContent = totalExpenses;
+        document.getElementById('total-amount').textContent = formatCurrency(totalAmount);
+        document.getElementById('active-users').textContent = uniqueUsersCount;
+      }
+
+      /**
+       * Listen for balance updates from other pages
+       */
+      window.addEventListener('balanceUpdated', (event) => {
+        console.log('📡 Balance update received on activity page - refreshing data');
+        prepareActivityData();
+        populateUserFilter();
+        renderActivities();
+        updateStats();
+      });
+
+      /**
+       * Listen for currency changes
+       */
+      window.addEventListener('currencyChanged', (event) => {
+        console.log('💱 Currency changed on activity page - rerendering');
+        renderActivities();
+        updateStats();
+      });
+
+      /**
+       * Toggle currency menu visibility
+       */
+      function toggleCurrencyMenu() {
+        const menu = document.getElementById('currency-menu');
+        menu.classList.toggle('hidden');
+      }
+
+      /**
+       * Close currency menu when clicking outside
+       */
+      document.addEventListener('click', (e) => {
+        const menu = document.getElementById('currency-menu');
+        const button = document.getElementById('currency-button');
+        if (!menu.contains(e.target) && !button.contains(e.target)) {
+          menu.classList.add('hidden');
+        }
+      });
+
+      /**
+       * Select a currency and update all displays
+       */
+      function selectCurrency(currencyCode) {
+        setCurrency(currencyCode);
+        document.getElementById('currency-button').textContent = getCurrencySymbol();
+        document.getElementById('currency-menu').classList.add('hidden');
+        renderActivities();
+        updateStats();
+      }
+
+      // Initialize on page load
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          try {
+            console.log('DOM loaded - initializing activity page');
+            initializeActivity();
+            initializeCurrency();
+            document.getElementById('currency-button').textContent = getCurrencySymbol();
+          } catch (error) {
+            console.error('Error initializing activity page:', error);
+          }
+        });
+      } else {
+        try {
+          console.log('Document already loaded - initializing activity page');
+          initializeActivity();
+        } catch (error) {
+          console.error('Error initializing activity page:', error);
+        }
+      }
+    </script>
+  </body>
+</html>

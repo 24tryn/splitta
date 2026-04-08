@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Splitta Beta - Add Expense</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="../js/dark-mode.js"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#f5f1ff",
+              error: "#b41340",
+              "tertiary-container": "#fe8bc9",
+              "tertiary-fixed": "#fe8bc9",
+              "on-surface-variant": "#60557f",
+              "surface-container-highest": "#e3d7ff",
+              "surface-bright": "#fbf4ff",
+              "on-primary-container": "#15007d",
+              tertiary: "#983771",
+              "on-tertiary-fixed-variant": "#6d104d",
+              "primary-fixed": "#9895ff",
+              outline: "#7b709c",
+              "secondary-fixed": "#d8caff",
+              "surface-tint": "#4b3fe2",
+              "primary-container": "#9895ff",
+              "on-primary-fixed-variant": "#1c0098",
+              "primary-fixed-dim": "#8985ff",
+              "inverse-on-surface": "#a296c4",
+              "on-tertiary-fixed": "#360023",
+              surface: "#fbf4ff",
+              "on-background": "#32284f",
+              "on-secondary-container": "#4f329c",
+              "on-tertiary": "#ffeff4",
+              "error-dim": "#a70138",
+              "on-primary-fixed": "#000000",
+              "on-error": "#ffefef",
+              "error-container": "#f74b6d",
+              "primary-dim": "#3f2fd6",
+              "surface-dim": "#dbcdff",
+              "secondary-dim": "#573ca4",
+              "on-error-container": "#510017",
+              "on-secondary-fixed-variant": "#583da6",
+              "surface-variant": "#e3d7ff",
+              background: "#fbf4ff",
+              "secondary-container": "#d8caff",
+              "surface-container-low": "#f5eeff",
+              "on-secondary": "#f7f0ff",
+              secondary: "#6348b1",
+              "surface-container": "#ede4ff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#3b1a88",
+              "surface-container-high": "#e8ddff",
+              "tertiary-dim": "#892a64",
+              "on-tertiary-container": "#610243",
+              "inverse-surface": "#11062d",
+              primary: "#4b3fe2",
+              "tertiary-fixed-dim": "#ee7ebb",
+              "secondary-fixed-dim": "#cbbaff",
+              "inverse-primary": "#8681ff",
+              "outline-variant": "#b3a6d5",
+              "on-surface": "#32284f",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #fbf4ff;
+      }
+      .font-manrope {
+        font-family: "Manrope", sans-serif;
+      }
+      .font-inter {
+        font-family: "Inter", sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.6);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+      }
+      .split-card-notch {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 45%, 95% 50%, 100% 55%, 100% 100%, 0% 100%);
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="text-on-surface">
+    <!-- TopAppBar -->
+    <header class="bg-[#fbf4ff]/60 dark:bg-[#32284f]/60 backdrop-blur-xl docked full-width top-0 sticky z-50 flex items-center justify-between px-6 py-4 w-full transition-colors">
+      <div class="flex items-center gap-2">
+        <button
+          data-hamburger
+          class="material-symbols-outlined text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full"
+          title="Menu"
+        >menu</button>
+        <button
+          data-back-button
+          class="text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 transition-colors p-2 rounded-full active:scale-95 duration-200"
+        >
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <span class="font-manrope font-black text-indigo-700 dark:text-indigo-300 text-xl">Splitta <span class="text-xs bg-primary/20 text-primary px-1 py-0.5 rounded-full font-semibold">β</span></span>
+      </div>
+      <div class="flex-1 text-center">
+        <h1 class="font-manrope font-bold text-lg text-on-surface">Add Expense</h1>
+      </div>
+      <div class="w-10"></div>
+      <!-- Spacer for center alignment -->
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div data-menu-overlay class="fixed inset-0 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
+
+    <!-- Mobile Hamburger Menu -->
+    <nav
+      data-mobile-menu
+      class="fixed left-0 top-0 h-screen w-64 bg-white dark:bg-[#32284f] shadow-xl transition-transform duration-300 -translate-x-full z-40 overflow-y-auto"
+    >
+      <div class="p-6 border-b border-outline-variant/15 dark:border-outline-variant/20">
+        <h2 class="font-manrope font-bold text-2xl text-indigo-700 dark:text-indigo-300">Splitta</h2>
+        <p class="text-[11px] text-on-surface-variant uppercase tracking-widest font-semibold mt-1">Navigation Menu</p>
+      </div>
+      
+      <div class="p-4 space-y-2">
+        <!-- Dashboard -->
+        <a
+          href="../index.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">grid_view</span>
+          <span class="font-inter font-medium">Dashboard</span>
+        </a>
+
+        <!-- Add Expense -->
+        <a
+          href="./add-expense.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">receipt_long</span>
+          <span class="font-inter font-medium">Add Expense</span>
+        </a>
+
+        <!-- Create Group -->
+        <a
+          href="./create-group.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">person_add</span>
+          <span class="font-inter font-medium">Create Group</span>
+        </a>
+
+        <!-- Settlement -->
+        <a
+          href="./settlement.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">payment</span>
+          <span class="font-inter font-medium">Settlement</span>
+        </a>
+
+        <!-- Landing -->
+        <a
+          href="./landing.html"
+          data-nav-item
+          class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors group"
+        >
+          <span class="material-symbols-outlined">home</span>
+          <span class="font-inter font-medium">Landing</span>
+        </a>
+      </div>
+
+      <!-- Settings Section -->
+      <div class="p-4 border-t border-outline-variant/15 dark:border-outline-variant/20 mt-auto">
+        <div class="flex items-center justify-between px-4 py-3">
+          <span class="font-inter font-semibold text-sm text-on-surface">Dark Mode</span>
+          <button
+            onclick="window.darkModeManager?.toggle()"
+            class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors"
+          >
+            brightness_4
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-2xl mx-auto px-6 pt-8 pb-32">
+      <!-- Large Numeric Input Section -->
+      <section class="mb-12 text-center">
+        <span class="font-inter uppercase tracking-widest text-[10px] text-outline mb-2 block">Amount to Split</span>
+        <div class="relative inline-block">
+          <span id="amount-symbol" class="absolute left-0 top-1/2 -translate-y-1/2 text-4xl font-manrope font-extrabold text-primary/40">$</span>
+          <input
+            id="expense-amount"
+            autofocus=""
+            class="bg-transparent border-none focus:ring-0 text-7xl font-manrope font-extrabold text-on-surface placeholder:text-surface-container-highest text-center w-full max-w-xs"
+            placeholder="0.00"
+            type="text"
+          />
+        </div>
+      </section>
+
+      <!-- Category Bento Grid -->
+      <section class="mb-10">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-inter font-semibold text-sm text-on-surface-variant">Select Category</span>
+          <span class="font-inter text-xs text-primary font-medium">View All</span>
+        </div>
+        <div class="grid grid-cols-4 gap-3" id="category-buttons">
+          <button type="button" data-category="Food" class="category-btn selected bg-surface-container-lowest p-4 rounded-xl flex flex-col items-center gap-2 hover:bg-primary-container/20 transition-colors">
+            <span class="material-symbols-outlined text-primary fill-icon">restaurant</span>
+            <span class="text-[11px] font-medium font-inter">Food</span>
+          </button>
+          <button type="button" data-category="Travel" class="category-btn bg-surface-container-low p-4 rounded-xl flex flex-col items-center gap-2 hover:bg-primary-container/20 transition-colors">
+            <span class="material-symbols-outlined text-outline">flight</span>
+            <span class="text-[11px] font-medium font-inter">Travel</span>
+          </button>
+          <button type="button" data-category="Rent" class="category-btn bg-surface-container-low p-4 rounded-xl flex flex-col items-center gap-2 hover:bg-primary-container/20 transition-colors">
+            <span class="material-symbols-outlined text-outline">home</span>
+            <span class="text-[11px] font-medium font-inter">Rent</span>
+          </button>
+          <button type="button" data-category="Other" class="category-btn bg-surface-container-low p-4 rounded-xl flex flex-col items-center gap-2 hover:bg-primary-container/20 transition-colors">
+            <span class="material-symbols-outlined text-outline">more_horiz</span>
+            <span class="text-[11px] font-medium font-inter">Other</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Details Input Form -->
+      <section class="space-y-6 mb-10">
+        <div class="group">
+          <label class="font-inter text-[10px] uppercase tracking-widest text-outline mb-1 block px-1">Description</label>
+          <input
+            id="expense-description"
+            class="w-full bg-surface-container-low border-b border-outline-variant/20 border-x-0 border-t-0 focus:border-primary focus:ring-0 px-4 py-4 rounded-t-xl font-inter text-on-surface"
+            placeholder="What was this for?"
+            type="text"
+          />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <button type="button" onclick="openPaidByModal()" class="bg-surface-container-low rounded-xl p-4 flex items-center justify-between hover:bg-surface-container transition-colors cursor-pointer">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-sm">person</span>
+              </div>
+              <div>
+                <p class="text-[10px] text-outline uppercase tracking-tight">Paid by</p>
+                <p class="text-sm font-semibold font-manrope" id="paid-by-label">You</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-outline-variant text-sm">expand_more</span>
+          </button>
+          <button type="button" onclick="openSplitTypeModal()" class="bg-surface-container-low rounded-xl p-4 flex items-center justify-between hover:bg-surface-container transition-colors cursor-pointer">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-tertiary/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-tertiary text-sm">call_split</span>
+              </div>
+              <div>
+                <p class="text-[10px] text-outline uppercase tracking-tight">Split</p>
+                <p class="text-sm font-semibold font-manrope" id="split-type-label">Equally</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-outline-variant text-sm">expand_more</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- The "Split-Card" Signature Component -->
+      <section class="mb-10">
+        <div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_32px_rgba(50,40,79,0.04)] split-card-notch relative overflow-hidden">
+          <div class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-primary-container"></div>
+          <h3 class="font-manrope font-bold text-base mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">groups</span>
+            Split breakdown
+          </h3>
+          <div id="split-breakdown" class="space-y-4">
+            <!-- Participant 1 (You) -->
+            <div class="flex items-center justify-between group cursor-pointer hover:bg-primary/5 p-2 rounded-lg transition-colors">
+              <div class="flex items-center gap-3" onclick="editSplitAmount(0)">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary text-sm">person</span>
+                </div>
+                <div>
+                  <p class="font-inter font-medium text-sm">You</p>
+                  <p class="text-xs text-on-surface-variant" id="paid-amount-label">Paid $0.00</p>
+                </div>
+              </div>
+              <span class="font-manrope font-bold text-sm text-primary" id="your-share">$0.00</span>
+            </div>
+
+            <!-- Add participant button -->
+            <div type="button" onclick="addParticipant()" class="flex items-center gap-3 p-2 rounded-lg hover:bg-primary/5 transition-colors cursor-pointer">
+              <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border-2 border-dashed border-outline-variant/30">
+                <span class="material-symbols-outlined text-outline-variant text-sm">person_add</span>
+              </div>
+              <span class="font-inter font-medium text-sm text-outline-variant">Add Friend</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Final Action Button Container -->
+    <div class="fixed bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background via-background to-transparent pointer-events-none">
+      <button id="add-expense-btn" onclick="handleAddExpense()" class="pointer-events-auto w-full max-w-2xl mx-auto py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary font-manrope font-extrabold text-lg rounded-xl shadow-xl shadow-primary/20 active:scale-95 transition-transform flex items-center justify-center gap-2">
+        <span>Add Expense</span>
+        <span class="material-symbols-outlined">send</span>
+      </button>
+    </div>
+
+    <script src="../js/navigation.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+      let selectedCategory = 'Food';
+      let paidBy = 'You';
+      let splitType = 'equally'; // 'equally' or 'custom'
+      let participants = ['You']; // List of people in the split
+      let customSplits = { 'You': 0 }; // Custom split amounts
+      
+      /**
+       * Initialize category buttons
+       */
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('🔄 Initializing add-expense page...');
+        initAppData();
+        initializeCurrency();
+        document.getElementById('amount-symbol').textContent = getCurrencySymbol();
+        
+        // Setup category button handlers
+        document.querySelectorAll('.category-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.category-btn').forEach(b => {
+              b.classList.remove('selected', 'border-b-2', 'border-primary');
+              b.classList.add('bg-surface-container-low');
+            });
+            btn.classList.add('selected', 'border-b-2', 'border-primary');
+            btn.classList.remove('bg-surface-container-low');
+            selectedCategory = btn.dataset.category;
+            console.log('📁 Category selected:', selectedCategory);
+          });
+        });
+        
+        // Setup amount input to update split breakdown
+        document.getElementById('expense-amount').addEventListener('input', updateSplitBreakdown);
+      });
+      
+      /**
+       * Listen for currency changes from other pages
+       */
+      window.addEventListener('currencyChanged', (event) => {
+        console.log('💱 Currency changed on add-expense page:', event.detail);
+        document.getElementById('amount-symbol').textContent = getCurrencySymbol();
+        renderSplitBreakdown();
+      });
+      
+      /**
+       * Update split breakdown when amount changes
+       */
+      function updateSplitBreakdown() {
+        const amount = parseFloat(document.getElementById('expense-amount').value) || 0;
+        const amountInCents = Math.round(amount * 100);
+        
+        if (splitType === 'equally') {
+          const perPerson = Math.round(amountInCents / participants.length);
+          const remainder = amountInCents - (perPerson * (participants.length - 1));
+          
+          participants.forEach((person, index) => {
+            if (index === 0) {
+              customSplits[person] = remainder / 100;
+            } else {
+              customSplits[person] = perPerson / 100;
+            }
+          });
+        }
+        
+        renderSplitBreakdown();
+      }
+      
+      /**
+       * Render split breakdown
+       */
+      function renderSplitBreakdown() {
+        const container = document.getElementById('split-breakdown');
+        const amount = parseFloat(document.getElementById('expense-amount').value) || 0;
+        
+        let html = '';
+        
+        // You (paid)
+        html += `
+          <div class="flex items-center justify-between group cursor-pointer hover:bg-primary/5 p-2 rounded-lg transition-colors">
+            <div class="flex items-center gap-3 flex-1" onclick="editSplitAmount('You')">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-sm">person</span>
+              </div>
+              <div>
+                <p class="font-inter font-medium text-sm">You</p>
+                <p class="text-xs text-on-surface-variant" id="paid-amount-label">Paid ${amount.toFixed(2)}</p>
+              </div>
+            </div>
+            <span class="font-manrope font-bold text-sm text-primary" id="your-share">${formatCurrency(customSplits['You'] || 0)}</span>
+          </div>
+        `;
+        
+        // Other participants
+        participants.forEach(person => {
+          if (person !== 'You') {
+            html += `
+              <div class="flex items-center justify-between group cursor-pointer hover:bg-primary/5 p-2 rounded-lg transition-colors">
+                <div class="flex items-center gap-3 flex-1" onclick="editSplitAmount('${person}')">
+                  <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-secondary text-sm">person</span>
+                  </div>
+                  <div>
+                    <p class="font-inter font-medium text-sm">${person}</p>
+                    <p class="text-xs text-on-surface-variant">-</p>
+                  </div>
+                </div>
+                <span class="font-manrope font-bold text-sm" id="split-${person}">${formatCurrency(customSplits[person] || 0)}</span>
+              </div>
+            `;
+          }
+        });
+        
+        // Add participant button
+        html += `
+          <div type="button" onclick="addParticipant()" class="flex items-center gap-3 p-2 rounded-lg hover:bg-primary/5 transition-colors cursor-pointer">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border-2 border-dashed border-outline-variant/30">
+              <span class="material-symbols-outlined text-outline-variant text-sm">person_add</span>
+            </div>
+            <span class="font-inter font-medium text-sm text-outline-variant">Add Friend</span>
+          </div>
+        `;
+        
+        container.innerHTML = html;
+      }
+      
+      /**
+       * Open paid by modal
+       */
+      function openPaidByModal() {
+        // Remove any existing modal
+        const existing = document.getElementById('paid-by-modal');
+        if (existing) existing.remove();
+        
+        const options = ['You', 'Sarah Miller', 'John Do'];
+        const modal = document.createElement('div');
+        modal.id = 'paid-by-modal';
+        modal.className = 'fixed inset-0 bg-black/50 flex items-end z-50';
+        
+        let optionsHtml = '';
+        options.forEach(option => {
+          optionsHtml += `
+            <button class="paid-option w-full p-4 text-left hover:bg-primary/10 rounded-lg transition-colors ${option === paidBy ? 'bg-primary/10 border-l-4 border-primary' : ''} font-inter font-medium text-on-surface" data-person="${option}">
+              ${option === paidBy ? '<span class="material-symbols-outlined text-primary text-sm mr-2 inline">check</span>' : ''}
+              ${option}
+            </button>
+          `;
+        });
+        
+        modal.innerHTML = `
+          <div class="bg-surface w-full rounded-t-3xl p-6 max-h-96 overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-manrope font-bold text-lg text-on-surface">Who paid?</h2>
+              <button class="material-symbols-outlined text-outline-variant hover:text-primary transition-colors text-xl">close</button>
+            </div>
+            <div class="space-y-2">
+              ${optionsHtml}
+            </div>
+          </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        // Close button handler
+        const closeBtn = modal.querySelector('button.material-symbols-outlined');
+        closeBtn.addEventListener('click', () => modal.remove());
+        
+        // Option buttons handlers
+        modal.querySelectorAll('.paid-option').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const person = btn.dataset.person;
+            paidBy = person;
+            document.getElementById('paid-by-label').textContent = paidBy;
+            updateSplitBreakdown();
+            modal.remove();
+          });
+        });
+        
+        // Close on background click
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.remove();
+        });
+      }
+      
+      /**
+       * Open split type modal
+       */
+      function openSplitTypeModal() {
+        // Remove any existing modal
+        const existing = document.getElementById('split-type-modal');
+        if (existing) existing.remove();
+        
+        const modal = document.createElement('div');
+        modal.id = 'split-type-modal';
+        modal.className = 'fixed inset-0 bg-black/50 flex items-end z-50';
+        
+        modal.innerHTML = `
+          <div class="bg-surface w-full rounded-t-3xl p-6 max-h-96 overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-manrope font-bold text-lg text-on-surface">How to split?</h2>
+              <button class="material-symbols-outlined text-outline-variant hover:text-primary transition-colors text-xl">close</button>
+            </div>
+            <div class="space-y-2">
+              <button class="split-option w-full p-4 text-left hover:bg-primary/10 rounded-lg transition-colors ${splitType === 'equally' ? 'bg-primary/10 border-l-4 border-primary' : ''} font-inter font-medium text-on-surface" data-type="equally">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p>Equally</p>
+                    <p class="text-xs text-on-surface-variant">Split the same amount</p>
+                  </div>
+                  ${splitType === 'equally' ? '<span class="material-symbols-outlined text-primary">check</span>' : ''}
+                </div>
+              </button>
+              <button class="split-option w-full p-4 text-left hover:bg-primary/10 rounded-lg transition-colors ${splitType === 'custom' ? 'bg-primary/10 border-l-4 border-primary' : ''} font-inter font-medium text-on-surface" data-type="custom">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p>Custom</p>
+                    <p class="text-xs text-on-surface-variant">Set different amounts</p>
+                  </div>
+                  ${splitType === 'custom' ? '<span class="material-symbols-outlined text-primary">check</span>' : ''}
+                </div>
+              </button>
+            </div>
+          </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        // Close button handler
+        const closeBtn = modal.querySelector('button.material-symbols-outlined');
+        closeBtn.addEventListener('click', () => modal.remove());
+        
+        // Option buttons handlers
+        modal.querySelectorAll('.split-option').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const type = btn.dataset.type;
+            splitType = type;
+            document.getElementById('split-type-label').textContent = type === 'equally' ? 'Equally' : 'Custom';
+            updateSplitBreakdown();
+            modal.remove();
+            
+            // If custom selected, open custom amounts modal
+            if (type === 'custom') {
+              setTimeout(() => openCustomAmountsModal(), 300);
+            }
+          });
+        });
+        
+        // Close on background click
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.remove();
+        });
+      }
+      
+      /**
+       * Open custom amounts modal
+       */
+      function openCustomAmountsModal() {
+        // Remove any existing modal
+        const existing = document.getElementById('custom-amounts-modal');
+        if (existing) existing.remove();
+        
+        const modal = document.createElement('div');
+        modal.id = 'custom-amounts-modal';
+        modal.className = 'fixed inset-0 bg-black/50 flex items-end z-50';
+        
+        let inputsHtml = '';
+        participants.forEach(person => {
+          inputsHtml += `
+            <div class="mb-4 p-4 bg-surface-container-low rounded-lg">
+              <label class="text-xs font-medium text-on-surface-variant mb-2 block">${person}</label>
+              <div class="flex items-center gap-2">
+                <span class="text-on-surface-variant font-medium">${getCurrencySymbol()}</span>
+                <input 
+                  type="number" 
+                  step="0.01" 
+                  min="0"
+                  class="custom-amount-input flex-1 px-3 py-2 border border-outline rounded-lg bg-surface-container-lowest text-on-surface font-medium" 
+                  value="${(customSplits[person] || 0).toFixed(2)}" 
+                  data-person="${person}"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+          `;
+        });
+        
+        modal.innerHTML = `
+          <div class="bg-surface w-full rounded-t-3xl p-6 max-h-[80vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-manrope font-bold text-lg text-on-surface">Custom Amounts</h2>
+              <button class="material-symbols-outlined text-outline-variant hover:text-primary transition-colors text-xl">close</button>
+            </div>
+            <div class="space-y-2 mb-6">
+              ${inputsHtml}
+            </div>
+            <button id="save-custom-amounts" class="w-full py-3 bg-primary text-primary-container font-manrope font-bold rounded-lg hover:shadow-lg transition-all">
+              Save Custom Amounts
+            </button>
+          </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        // Close button handler
+        const closeBtn = modal.querySelector(':scope > div > button.material-symbols-outlined');
+        closeBtn.addEventListener('click', () => modal.remove());
+        
+        // Save button handler
+        document.getElementById('save-custom-amounts').addEventListener('click', () => {
+          modal.querySelectorAll('.custom-amount-input').forEach(input => {
+            const person = input.dataset.person;
+            const amount = parseFloat(input.value) || 0;
+            customSplits[person] = amount;
+          });
+          renderSplitBreakdown();
+          modal.remove();
+        });
+        
+        // Close on background click
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.remove();
+        });
+      }
+      
+      /**
+       * Edit split amount - click on participant to edit in custom mode
+       */
+      function editSplitAmount(person) {
+        if (splitType !== 'custom') {
+          alert('Switch to custom split to edit amounts');
+          return;
+        }
+        
+        openCustomAmountsModal();
+      }
+      
+      /**
+       * Add participant
+       */
+      function addParticipant() {
+        const name = prompt('Enter friend name:');
+        if (name && name.trim()) {
+          if (!participants.includes(name)) {
+            participants.push(name);
+            customSplits[name] = 0;
+            updateSplitBreakdown();
+          }
+        }
+      }
+      
+      /**
+       * Handle add expense button click
+       */
+      function handleAddExpense() {
+        const amountInput = document.getElementById('expense-amount').value.trim();
+        const description = document.getElementById('expense-description').value.trim();
+        
+        if (!amountInput) {
+          alert('Please enter an amount');
+          return;
+        }
+        
+        const amount = parseFloat(amountInput);
+        if (isNaN(amount) || amount <= 0) {
+          alert('Please enter a valid amount');
+          return;
+        }
+        
+        if (!description) {
+          alert('Please enter a description');
+          return;
+        }
+        
+        // Get split with people (excluding the person who paid)
+        const splitWith = participants.filter(p => p !== paidBy);
+        
+        // For this MVP, save to first group or create a default one
+        let groupId = null;
+        if (appData.groups.length > 0) {
+          groupId = appData.groups[0].id;
+        } else {
+          // Create a default "General" group if none exists
+          createGroup('General');
+          groupId = appData.groups[appData.groups.length - 1].id;
+        }
+        
+        // Add the expense
+        const expense = addExpenseToGroup(groupId, amount, description, selectedCategory, paidBy, splitWith);
+        
+        console.log('💾 Expense added:', expense);
+        
+        // Broadcast update to other pages
+        window.dispatchEvent(new CustomEvent('balanceUpdated', { detail: { expense } }));
+        
+        // Show success feedback
+        const btn = document.getElementById('add-expense-btn');
+        btn.innerHTML = '<span class="material-symbols-outlined">check</span> Expense Added!';
+        btn.disabled = true;
+        
+        // Reset and redirect
+        setTimeout(() => {
+          window.location.href = '../index.html';
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>

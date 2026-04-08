@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Splitta Beta - Page Navigator</title>
+    <script src="js/dark-mode.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4b3fe2",
+              "primary-container": "#9895ff",
+              "on-primary": "#f5f1ff",
+              secondary: "#6348b1",
+              "secondary-container": "#d8caff",
+              tertiary: "#983771",
+              "tertiary-container": "#fe8bc9",
+              background: "#fbf4ff",
+              "on-background": "#32284f",
+              surface: "#fbf4ff",
+              "on-surface": "#32284f",
+              "on-surface-variant": "#60557f",
+              "surface-container-low": "#f5eeff",
+              "surface-container": "#ede4ff",
+              "surface-container-high": "#e8ddff",
+              "surface-container-highest": "#e3d7ff",
+              outline: "#7b709c",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              "2xl": "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      body {
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body">
+    <div class="max-w-4xl mx-auto px-6 py-16">
+      <!-- Header -->
+      <div class="mb-16">
+        <h1 class="font-headline font-black text-5xl text-primary mb-2">Splitta <span class="text-lg bg-primary/20 text-primary px-3 py-1 rounded-full font-semibold">β</span></h1>
+        <p class="text-xl text-on-surface-variant">Expense-Splitting App UI</p>
+      </div>
+
+      <!-- Navigation Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Dashboard Page -->
+        <a
+          href="index.html"
+          class="bg-surface-container rounded-2xl p-8 hover:shadow-lg transition-all group border-2 border-transparent hover:border-primary"
+        >
+          <div class="flex items-start justify-between mb-3">
+            <span class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform">
+              grid_view
+            </span>
+            <span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-lg">Main</span>
+          </div>
+          <h2 class="font-headline font-bold text-xl mb-2">Dashboard</h2>
+          <p class="text-on-surface-variant text-sm mb-4">
+            Main app interface showing financial snapshot, active groups, and bottom navigation.
+          </p>
+          <div class="text-primary font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            View Page <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Landing Page -->
+        <a
+          href="pages/landing.html"
+          class="bg-surface-container rounded-2xl p-8 hover:shadow-lg transition-all group border-2 border-transparent hover:border-secondary"
+        >
+          <div class="flex items-start justify-between mb-3">
+            <span class="material-symbols-outlined text-secondary text-3xl group-hover:scale-110 transition-transform">
+              rocket_launch
+            </span>
+            <span class="bg-secondary/10 text-secondary text-xs font-bold px-2 py-1 rounded-lg">Welcome</span>
+          </div>
+          <h2 class="font-headline font-bold text-xl mb-2">Landing Page</h2>
+          <p class="text-on-surface-variant text-sm mb-4">
+            Onboarding hero with visual showcase, feature highlights, and call-to-action buttons.
+          </p>
+          <div class="text-secondary font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            View Page <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Create Group Page -->
+        <a
+          href="pages/create-group.html"
+          class="bg-surface-container rounded-2xl p-8 hover:shadow-lg transition-all group border-2 border-transparent hover:border-tertiary"
+        >
+          <div class="flex items-start justify-between mb-3">
+            <span class="material-symbols-outlined text-tertiary text-3xl group-hover:scale-110 transition-transform">
+              group_add
+            </span>
+            <span class="bg-tertiary/10 text-tertiary text-xs font-bold px-2 py-1 rounded-lg">Form</span>
+          </div>
+          <h2 class="font-headline font-bold text-xl mb-2">Create Group</h2>
+          <p class="text-on-surface-variant text-sm mb-4">
+            Multi-step form for creating new expense groups with friend selection and progress indicators.
+          </p>
+          <div class="text-tertiary font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            View Page <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Add Expense Page -->
+        <a
+          href="pages/add-expense.html"
+          class="bg-surface-container rounded-2xl p-8 hover:shadow-lg transition-all group border-2 border-transparent hover:border-primary"
+        >
+          <div class="flex items-start justify-between mb-3">
+            <span class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform">
+              receipt_long
+            </span>
+            <span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-lg">Input</span>
+          </div>
+          <h2 class="font-headline font-bold text-xl mb-2">Add Expense</h2>
+          <p class="text-on-surface-variant text-sm mb-4">
+            Expense entry form with amount input, category selection, and split breakdown visualization.
+          </p>
+          <div class="text-primary font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            View Page <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Settlement Page -->
+        <a
+          href="pages/settlement.html"
+          class="bg-surface-container rounded-2xl p-8 hover:shadow-lg transition-all group border-2 border-transparent hover:border-secondary"
+        >
+          <div class="flex items-start justify-between mb-3">
+            <span class="material-symbols-outlined text-secondary text-3xl group-hover:scale-110 transition-transform">
+              payment
+            </span>
+            <span class="bg-secondary/10 text-secondary text-xs font-bold px-2 py-1 rounded-lg">Transaction</span>
+          </div>
+          <h2 class="font-headline font-bold text-xl mb-2">Settlement</h2>
+          <p class="text-on-surface-variant text-sm mb-4">
+            Settlement page showing balance, payment methods, and detailed member breakdown with status indicators.
+          </p>
+          <div class="text-secondary font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            View Page <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Activity Page -->
+        <a
+          href="pages/activity.html"
+          class="bg-surface-container rounded-2xl p-8 hover:shadow-lg transition-all group border-2 border-transparent hover:border-primary"
+        >
+          <div class="flex items-start justify-between mb-3">
+            <span class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform">
+              history
+            </span>
+            <span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-lg">Timeline</span>
+          </div>
+          <h2 class="font-headline font-bold text-xl mb-2">Activity Feed</h2>
+          <p class="text-on-surface-variant text-sm mb-4">
+            View all recent activities organized by user, including expenses paid, amounts, and split details.
+          </p>
+          <div class="text-primary font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            View Page <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Invite Friends Page -->
+        <a
+          href="pages/invite-friends.html"
+          class="bg-surface-container rounded-2xl p-8 hover:shadow-lg transition-all group border-2 border-transparent hover:border-tertiary"
+        >
+          <div class="flex items-start justify-between mb-3">
+            <span class="material-symbols-outlined text-tertiary text-3xl group-hover:scale-110 transition-transform">
+              share
+            </span>
+            <span class="bg-tertiary/10 text-tertiary text-xs font-bold px-2 py-1 rounded-lg">Share</span>
+          </div>
+          <h2 class="font-headline font-bold text-xl mb-2">Invite Friends</h2>
+          <p class="text-on-surface-variant text-sm mb-4">
+            Share your invite link, generate QR codes, manage contacts, and track invite history.
+          </p>
+          <div class="text-tertiary font-semibold text-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            View Page <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </div>
+        </a>
+      </div>
+
+
+    </div>
+  </body>
+</html>

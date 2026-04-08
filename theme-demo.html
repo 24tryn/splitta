@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Splitta - Theme System Showcase</title>
+  <script src="js/dark-mode.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  
+  <style>
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .component-section {
+      background-color: var(--color-surface-container);
+      border: 1px solid var(--color-outline-variant);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .component-section h3 {
+      margin-top: 0;
+      color: var(--color-primary);
+    }
+    
+    .code-block {
+      background-color: var(--color-surface-container-high);
+      border: 1px solid var(--color-outline-variant);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-family: monospace;
+      font-size: 0.875rem;
+      color: var(--color-on-surface);
+    }
+    
+    .demo-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    
+    .demo-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    
+    .color-swatch {
+      display: inline-block;
+      width: 100px;
+      height: 100px;
+      border-radius: 0.5rem;
+      border: 2px solid var(--color-outline-variant);
+      margin: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-surface-container-high border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="font-manrope font-black text-3xl text-primary">Splitta</h1>
+        <p class="text-sm text-on-surface-variant">Theme System Showcase</p>
+      </div>
+      
+      <button
+        onclick="window.darkModeManager?.toggle()"
+        class="btn-outline flex items-center gap-2"
+      >
+        <span class="material-symbols-outlined">
+          brightness_4
+        </span>
+        <span>Toggle Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-6 py-8">
+    <!-- Introduction Section -->
+    <section class="mb-12">
+      <h2 class="font-manrope font-bold text-2xl text-on-surface mb-4">
+        CSS Variable Theme System
+      </h2>
+      <p class="text-on-surface-variant mb-4">
+        This page showcases the comprehensive theme system built with CSS custom properties. 
+        Click the "Toggle Theme" button above to switch between light and dark modes. Every 
+        component automatically updates using CSS variables.
+      </p>
+      <div class="component-section">
+        <h3>Current Theme Information</h3>
+        <p><strong>Active Theme:</strong> <span id="theme-display">Light</span></p>
+        <p><strong>System Preference:</strong> <span id="system-pref">Loading...</span></p>
+        <p><strong>Saved Preference:</strong> <span id="saved-pref">None</span></p>
+      </div>
+    </section>
+
+    <!-- Buttons Section -->
+    <section class="mb-12">
+      <h2 class="font-manrope font-bold text-2xl text-on-surface mb-6">Buttons</h2>
+      
+      <div class="component-grid">
+        <div class="component-section">
+          <h3>Primary Buttons</h3>
+          <div class="demo-buttons">
+            <button class="btn-primary">Primary</button>
+            <button class="btn-primary" disabled>Disabled</button>
+          </div>
+          <div class="code-block">
+            &lt;button class="btn-primary"&gt;Primary&lt;/button&gt;
+          </div>
+        </div>
+
+        <div class="component-section">
+          <h3>Secondary Buttons</h3>
+          <div class="demo-buttons">
+            <button class="btn-secondary">Secondary</button>
+            <button class="btn-secondary" disabled>Disabled</button>
+          </div>
+          <div class="code-block">
+            &lt;button class="btn-secondary"&gt;Secondary&lt;/button&gt;
+          </div>
+        </div>
+
+        <div class="component-section">
+          <h3>Outline Buttons</h3>
+          <div class="demo-buttons">
+            <button class="btn-outline">Outline</button>
+            <button class="btn-outline" disabled>Disabled</button>
+          </div>
+          <div class="code-block">
+            &lt;button class="btn-outline"&gt;Outline&lt;/button&gt;
+          </div>
+        </div>
+
+        <div class="component-section">
+          <h3>Text Buttons</h3>
+          <div class="demo-buttons">
+            <button class="btn-text">Text Button</button>
+            <button class="btn-text" disabled>Disabled</button>
+          </div>
+          <div class="code-block">
+            &lt;button class="btn-text"&gt;Text Button&lt;/button&gt;
+          </div>
+        </div>
+
+        <div class="component-section">
+          <h3>Tertiary Buttons</h3>
+          <div class="demo-buttons">
+            <button class="btn-tertiary">Tertiary</button>
+            <button class="btn-tertiary" disabled>Disabled</button>
+          </div>
+          <div class="code-block">
+            &lt;button class="btn-tertiary"&gt;Tertiary&lt;/button&gt;
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Inputs Section -->
+    <section class="mb-12">
+      <h2 class="font-manrope font-bold text-2xl text-on-surface mb-6">Form Inputs</h2>
+      
+      <div class="component-grid">
+        <div class="component-section">
+          <h3>Text Input</h3>
+          <div class="demo-inputs">
+            <input type="text" placeholder="Enter your name..." />
+            <input type="text" value="Filled input" />
+            <input type="text" placeholder="Disabled" disabled />
+          </div>
+          <div class="code-block">
+            &lt;input type="text" placeholder="..."&gt;
+          </div>
+        </div>
+
+        <div class="component-section">
+          <h3>Textarea</h3>
+          <div class="demo-inputs">
+            <textarea placeholder="Enter your message..."></textarea>
+            <textarea disabled placeholder="Disabled textarea"></textarea>
+          </div>
+          <div class="code-block">
+            &lt;textarea placeholder="..."&gt;&lt;/textarea&gt;
+          </div>
+        </div>
+
+        <div class="component-section">
+          <h3>Select Dropdown</h3>
+          <div class="demo-inputs">
+            <select>
+              <option>Choose an option</option>
+              <option>Option 1</option>
+              <option>Option 2</option>
+            </select>
+            <select disabled>
+              <option>Disabled select</option>
+            </select>
+          </div>
+          <div class="code-block">
+            &lt;select&gt;...&lt;/select&gt;
+          </div>
+        </div>
+
+        <div class="component-section">
+          <h3>Checkbox & Radio</h3>
+          <div class="demo-inputs">
+            <label>
+              <input type="checkbox" /> Agree to terms
+            </label>
+            <label>
+              <input type="radio" name="demo" /> Option 1
+            </label>
+            <label>
+              <input type="radio" name="demo" /> Option 2
+            </label>
+          </div>
+          <div class="code-block">
+            &lt;input type="checkbox" /&gt;
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links Section -->
+    <section class="mb-12">
+      <h2 class="font-manrope font-bold text-2xl text-on-surface mb-6">Links</h2>
+      
+      <div class="component-section">
+        <h3>Link Styles</h3>
+        <p>
+          <a href="#">Standard Link</a> - Default link styling
+        </p>
+        <p>
+          <a href="#" class="link-underline">Link with Underline</a> - Link with bottom border
+        </p>
+        <p>
+          Visited link example: <a href="https://google.com">Visit Google</a>
+        </p>
+        <div class="code-block">
+          &lt;a href="#"&gt;Link Text&lt;/a&gt;<br/>
+          &lt;a href="#" class="link-underline"&gt;Underline Link&lt;/a&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="mb-12">
+      <h2 class="font-manrope font-bold text-2xl text-on-surface mb-6">Cards</h2>
+      
+      <div class="component-grid">
+        <div class="card">
+          <h3 class="text-primary">Card Title</h3>
+          <p class="text-on-surface-variant">This is a card component showing the surface-container background color.</p>
+          <a href="#" class="text-primary font-semibold">Learn more →</a>
+        </div>
+
+        <div class="card">
+          <h3 class="text-secondary">Secondary Card</h3>
+          <p class="text-on-surface-variant">Cards automatically inherit theme colors and update on theme changes.</p>
+          <button class="btn-secondary btn-sm">Action</button>
+        </div>
+
+        <div class="card">
+          <h3 class="text-tertiary">Tertiary Card</h3>
+          <p class="text-on-surface-variant">The theme system uses CSS variables for seamless switching.</p>
+          <div class="flex gap-2 mt-4">
+            <button class="btn-tertiary btn-sm">Option 1</button>
+            <button class="btn-tertiary btn-sm">Option 2</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Palette Section -->
+    <section class="mb-12">
+      <h2 class="font-manrope font-bold text-2xl text-on-surface mb-6">Color Palette</h2>
+      
+      <div class="component-section">
+        <h3>Primary Colors</h3>
+        <div class="colors-grid">
+          <div style="background-color: var(--color-primary);" class="color-swatch"></div>
+          <div style="background-color: var(--color-primary-container);" class="color-swatch"></div>
+          <div style="background-color: var(--color-on-primary);" class="color-swatch border-2 border-gray-400"></div>
+          <div style="background-color: var(--color-primary-dim);" class="color-swatch"></div>
+        </div>
+      </div>
+
+      <div class="component-section">
+        <h3>Secondary Colors</h3>
+        <div class="colors-grid">
+          <div style="background-color: var(--color-secondary);" class="color-swatch"></div>
+          <div style="background-color: var(--color-secondary-container);" class="color-swatch"></div>
+          <div style="background-color: var(--color-on-secondary);" class="color-swatch border-2 border-gray-400"></div>
+          <div style="background-color: var(--color-secondary-dim);" class="color-swatch"></div>
+        </div>
+      </div>
+
+      <div class="component-section">
+        <h3>Surface Colors</h3>
+        <div class="colors-grid">
+          <div style="background-color: var(--color-background);" class="color-swatch border-2 border-gray-400"></div>
+          <div style="background-color: var(--color-surface);" class="color-swatch border-2 border-gray-400"></div>
+          <div style="background-color: var(--color-surface-container);" class="color-swatch"></div>
+          <div style="background-color: var(--color-surface-container-highest);" class="color-swatch"></div>
+        </div>
+      </div>
+
+      <div class="component-section">
+        <h3>Error & Status Colors</h3>
+        <div class="colors-grid">
+          <div style="background-color: var(--color-error);" class="color-swatch"></div>
+          <div style="background-color: var(--color-warning);" class="color-swatch"></div>
+          <div style="background-color: var(--color-success);" class="color-swatch"></div>
+          <div style="background-color: var(--color-info);" class="color-swatch"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Text Utilities Section -->
+    <section class="mb-12">
+      <h2 class="font-manrope font-bold text-2xl text-on-surface mb-6">Text Color Utilities</h2>
+      
+      <div class="component-section">
+        <p class="text-primary mb-2"><strong class="text-primary">Primary Text</strong> - Use for important content</p>
+        <p class="text-secondary mb-2"><strong class="text-secondary">Secondary Text</strong> - Use for secondary information</p>
+        <p class="text-on-surface mb-2"><strong>On Surface Text</strong> - Default body text</p>
+        <p class="text-on-surface-variant mb-2"><strong class="text-on-surface-variant">Variant Text</strong> - Use for hints and labels</p>
+        <p class="text-error mb-2"><strong class="text-error">Error Text</strong> - For error messages</p>
+      </div>
+    </section>
+
+    <!-- Background Utilities Section -->
+    <section class="mb-12">
+      <h2 class="font-manrope font-bold text-2xl text-on-surface mb-6">Background Utilities</h2>
+      
+      <div class="component-grid">
+        <div class="bg-primary text-on-primary p-6 rounded-lg">
+          <p><strong>bg-primary</strong></p>
+          <p class="text-sm opacity-90">Primary background color</p>
+        </div>
+        <div class="bg-primary-container text-on-primary-container p-6 rounded-lg">
+          <p><strong>bg-primary-container</strong></p>
+          <p class="text-sm opacity-90">Primary container color</p>
+        </div>
+        <div class="bg-secondary text-on-secondary p-6 rounded-lg">
+          <p><strong>bg-secondary</strong></p>
+          <p class="text-sm opacity-90">Secondary background</p>
+        </div>
+        <div class="bg-error text-on-error p-6 rounded-lg">
+          <p><strong>bg-error</strong></p>
+          <p class="text-sm opacity-90">Error background</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CSS Variables Table -->
+    <section class="mb-12">
+      <h2 class="font-manrope font-bold text-2xl text-on-surface mb-6">CSS Variables Reference</h2>
+      
+      <div class="component-section">
+        <h3>Using CSS Variables in Your Code</h3>
+        <div class="code-block">
+background-color: var(--color-primary);<br/>
+color: var(--color-on-surface);<br/>
+border: 1px solid var(--color-outline-variant);<br/>
+box-shadow: 0 4px 12px rgba(75, 63, 226, 0.2);<br/>
+transition: all var(--transition-normal);
+        </div>
+        
+        <h3 style="margin-top: 2rem;">Available Variables</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--color-outline);">
+                <th style="text-align: left; padding: 0.5rem; color: var(--color-on-surface);">Variable Name</th>
+                <th style="text-align: left; padding: 0.5rem; color: var(--color-on-surface);">Light Mode</th>
+                <th style="text-align: left; padding: 0.5rem; color: var(--color-on-surface);">Dark Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--color-outline-variant);">
+                <td style="padding: 0.5rem;">--color-primary</td>
+                <td style="padding: 0.5rem;">#4b3fe2</td>
+                <td style="padding: 0.5rem;">#8681ff</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-outline-variant);">
+                <td style="padding: 0.5rem;">--color-background</td>
+                <td style="padding: 0.5rem;">#fbf4ff</td>
+                <td style="padding: 0.5rem;">#11062d</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-outline-variant);">
+                <td style="padding: 0.5rem;">--color-on-surface</td>
+                <td style="padding: 0.5rem;">#32284f</td>
+                <td style="padding: 0.5rem;">#e3d7ff</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-outline-variant);">
+                <td style="padding: 0.5rem;">--color-surface-container</td>
+                <td style="padding: 0.5rem;">#ede4ff</td>
+                <td style="padding: 0.5rem;">#1f1543</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-high border-t border-outline-variant mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-6 text-center text-on-surface-variant">
+      <p>Splitta Theme System v1.0 | CSS Variables Based Global Theme System</p>
+      <p class="text-sm mt-2">Visit <a href="THEME_SYSTEM.md" class="text-primary hover:underline">THEME_SYSTEM.md</a> for detailed documentation</p>
+    </div>
+  </footer>
+
+  <script>
+    // Update theme display
+    function updateThemeDisplay() {
+      const isDark = window.darkModeManager.isDark();
+      document.getElementById('theme-display').textContent = isDark ? 'Dark' : 'Light';
+      document.getElementById('saved-pref').textContent = window.darkModeManager.getSavedTheme() || 'None';
+      
+      const sysPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Dark' : 'Light';
+      document.getElementById('system-pref').textContent = sysPref;
+    }
+
+    // Listen for theme changes
+    window.addEventListener('themechange', updateThemeDisplay);
+    
+    // Initial update
+    document.addEventListener('DOMContentLoaded', updateThemeDisplay);
+  </script>
+</body>
+</html>
